@@ -21,7 +21,7 @@ File web proposal ini telah dirancang khusus dengan format **Web-based Mobile Br
 
 Jika ingin mengubah nomor WhatsApp tujuan atau nama brand:
 1. Buka file `index.html` menggunakan text editor (Notepad, VS Code, dll).
-2. Cari teks nomor default: `6281234567890`.
+2. Cari teks nomor default: `6285780137039`.
 3. Ganti dengan nomor WhatsApp aktif Anda (gunakan kode negara `62` tanpa tanda `+` atau spasi, contoh: `6281399887766`).
 4. Cari teks `DP` atau `Digital Solution Agency` untuk mengganti inisial dan nama agensi Anda.
 
