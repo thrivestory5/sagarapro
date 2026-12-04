@@ -162,17 +162,32 @@
       <span>Mobile-First Web Presentation</span>
     </div>
     <div class="flex items-center gap-3">
-      <span class="text-slate-400">Tampilan Layar:</span>
+      <span class="text-slate-400" data-i18n="toolbar_view">Tampilan Layar:</span>
       <button id="toggleMockupBtn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-600/30 text-brand-300 border border-brand-500/40 hover:bg-brand-600/50 transition">
         <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
-        <span id="mockupBtnText">Mode Layar HP (Mockup)</span>
+        <span id="mockupBtnText" data-i18n="toolbar_mockup">Mode Layar HP (Mockup)</span>
       </button>
       <button id="toggleFullBtn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-dark-700 text-slate-300 border border-white/10 hover:bg-dark-600 transition">
         <i data-lucide="monitor" class="w-3.5 h-3.5"></i>
-        <span>Lebar Penuh (Desktop)</span>
+        <span data-i18n="toolbar_desktop">Lebar Penuh (Desktop)</span>
       </button>
     </div>
   </div>
+
+  <!-- Floating Language Switcher (Top Right) -->
+  <button
+    id="langToggleBtn"
+    onclick="toggleLanguage()"
+    aria-label="Switch Language ID / EN"
+    title="Ubah Bahasa (Indonesia / English)"
+    class="fixed top-[76px] right-4 lg:top-14 lg:right-6 z-50 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-dark-800/90 backdrop-blur-xl border border-brand-500/40 shadow-glow-indigo text-xs hover:border-brand-400 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+  >
+    <i data-lucide="languages" class="w-3.5 h-3.5 text-brand-400"></i>
+    <span id="langFlag" class="text-sm leading-none">🇮🇩</span>
+    <span id="langLabelId" class="font-bold text-white">ID</span>
+    <span class="text-slate-500">/</span>
+    <span id="langLabelEn" class="font-medium text-slate-400">EN</span>
+  </button>
 
   <!-- Ambient Glow Orbs -->
   <div class="fixed top-[-100px] left-[-80px] w-96 h-96 bg-brand-600 ambient-glow"></div>
@@ -207,7 +222,7 @@
 
         <button onclick="openConsultationModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-500/15 border border-brand-500/30 text-brand-300 text-xs font-semibold hover:bg-brand-500/25 active:scale-95 transition">
           <i data-lucide="sparkles" class="w-3.5 h-3.5 text-brand-400"></i>
-          <span>Konsultasi</span>
+          <span data-i18n="header_consult">Konsultasi</span>
         </button>
       </div>
     </header>
@@ -217,14 +232,14 @@
       <!-- Friendly Greeting Chip -->
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-slate-300 mb-4 backdrop-blur-sm">
         <span class="text-base">👋</span>
-        <span class="font-medium">Halo, apa kabar? Senang berkenalan!</span>
+        <span class="font-medium" data-i18n="hero_greeting">Halo, apa kabar? Senang berkenalan!</span>
       </div>
 
-      <h2 class="text-2xl sm:text-3xl font-display font-extrabold text-white leading-snug tracking-tight mb-3">
+      <h2 class="text-2xl sm:text-3xl font-display font-extrabold text-white leading-snug tracking-tight mb-3" data-i18n-html="hero_title">
         Wujudkan <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 via-indigo-300 to-emerald-400">Website, Aplikasi & Sistem Bisnis</span> Impian Anda.
       </h2>
 
-      <p class="text-sm text-slate-300 leading-relaxed font-normal mb-5">
+      <p class="text-sm text-slate-300 leading-relaxed font-normal mb-5" data-i18n-html="hero_desc">
         Kami adalah partner pengembang teknologi yang membantu bisnis, UKM, hingga perusahaan korporat memiliki produk digital berkualitas tinggi — <strong class="text-white font-medium">dibuat rapi, mudah digunakan orang awam, dan siap mendorong pertumbuhan omzet Anda.</strong>
       </p>
 
@@ -232,15 +247,15 @@
       <div class="grid grid-cols-3 gap-2 p-3 rounded-2xl bg-dark-800/80 border border-white/5 text-center">
         <div class="p-1">
           <div class="text-base font-bold text-brand-400 font-display">100%</div>
-          <div class="text-[10px] text-slate-400">Custom Sesuai Kebutuhan</div>
+          <div class="text-[10px] text-slate-400" data-i18n="badge_1">Custom Sesuai Kebutuhan</div>
         </div>
         <div class="p-1 border-x border-white/10">
           <div class="text-base font-bold text-emerald-400 font-display">End-to-End</div>
-          <div class="text-[10px] text-slate-400">Ide s/d Siap Pakai</div>
+          <div class="text-[10px] text-slate-400" data-i18n="badge_2">Ide s/d Siap Pakai</div>
         </div>
         <div class="p-1">
-          <div class="text-base font-bold text-amber-400 font-display">Bergaransi</div>
-          <div class="text-[10px] text-slate-400">Full Maintenance & Support</div>
+          <div class="text-base font-bold text-amber-400 font-display" data-i18n="badge_3_title">Bergaransi</div>
+          <div class="text-[10px] text-slate-400" data-i18n="badge_3">Full Maintenance & Support</div>
         </div>
       </div>
     </section>
@@ -252,6 +267,7 @@
         <input 
           id="serviceSearch" 
           type="text" 
+          data-i18n-placeholder="search_placeholder"
           placeholder="Cari solusi (misal: toko online, kasir, klinik, booking, qris)..." 
           class="w-full bg-dark-800/90 text-sm text-white placeholder-slate-400 pl-10 pr-4 py-3 rounded-2xl border border-white/10 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition shadow-inner"
         >
@@ -260,25 +276,25 @@
         </button>
       </div>
       <div id="searchCounter" class="hidden text-[11px] text-slate-400 mt-2 px-1 flex items-center justify-between">
-        <span>Menemukan <strong id="matchedCount" class="text-brand-300">0</strong> layanan yang sesuai</span>
-        <button onclick="resetSearch()" class="text-brand-400 hover:underline">Reset</button>
+        <span><span data-i18n="search_found">Menemukan</span> <strong id="matchedCount" class="text-brand-300">0</strong> <span data-i18n="search_matching">layanan yang sesuai</span></span>
+        <button onclick="resetSearch()" class="text-brand-400 hover:underline" data-i18n="search_reset">Reset</button>
       </div>
     </section>
 
     <!-- Category Tabs Navigation -->
     <section class="px-5 pb-4 sticky top-[69px] z-30 glass-nav py-2.5 -mx-0">
       <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 text-xs font-semibold">
-        <button onclick="filterCategory('all')" class="cat-pill active px-3.5 py-2 rounded-xl bg-brand-600 text-white whitespace-nowrap shadow-sm transition">
+        <button onclick="filterCategory('all')" class="cat-pill active px-3.5 py-2 rounded-xl bg-brand-600 text-white whitespace-nowrap shadow-sm transition" data-i18n="cat_all">
           Semua Layanan
         </button>
         <button onclick="filterCategory('website')" class="cat-pill px-3.5 py-2 rounded-xl bg-dark-800 text-slate-300 border border-white/5 whitespace-nowrap hover:bg-dark-750 transition flex items-center gap-1.5">
-          <span>🌐</span> Website
+          <span>🌐</span> <span data-i18n="cat_website">Website</span>
         </button>
         <button onclick="filterCategory('mobile')" class="cat-pill px-3.5 py-2 rounded-xl bg-dark-800 text-slate-300 border border-white/5 whitespace-nowrap hover:bg-dark-750 transition flex items-center gap-1.5">
-          <span>📱</span> Aplikasi Mobile
+          <span>📱</span> <span data-i18n="cat_mobile">Aplikasi Mobile</span>
         </button>
         <button onclick="filterCategory('system')" class="cat-pill px-3.5 py-2 rounded-xl bg-dark-800 text-slate-300 border border-white/5 whitespace-nowrap hover:bg-dark-750 transition flex items-center gap-1.5">
-          <span>⚙️</span> Sistem & Integrasi
+          <span>⚙️</span> <span data-i18n="cat_system">Sistem & Integrasi</span>
         </button>
       </div>
     </section>
@@ -294,25 +310,25 @@
               🌐
             </div>
             <div>
-              <h3 class="text-base font-bold text-white tracking-tight">Website Development</h3>
-              <p class="text-[11px] text-slate-400">Solusi web modern, cepat, dan mobile-responsive</p>
+              <h3 class="text-base font-bold text-white tracking-tight" data-i18n="sec1_title">Website Development</h3>
+              <p class="text-[11px] text-slate-400" data-i18n="sec1_sub">Solusi web modern, cepat, dan mobile-responsive</p>
             </div>
           </div>
-          <span class="text-[11px] px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 font-medium">7 Layanan</span>
+          <span class="text-[11px] px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 font-medium" data-i18n="sec1_count">7 Layanan</span>
         </div>
 
         <div class="space-y-3.5">
 
           <!-- 1.1 Company Profile -->
-          <div class="service-card glass-card rounded-2xl p-4 transition-all hover:shadow-glow-indigo cursor-pointer" onclick="toggleDetails(this)" data-keywords="company profile profil perusahaan website profil kredibilitas legalitas portofolio b2b">
+          <div class="service-card glass-card rounded-2xl p-4 transition-all hover:shadow-glow-indigo cursor-pointer" onclick="toggleDetails(this)" data-keywords="company profile profil perusahaan website profil kredibilitas legalitas portofolio b2b corporate business">
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-start gap-3">
                 <div class="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-500/30 text-blue-400 flex items-center justify-center shrink-0 mt-0.5">
                   <i data-lucide="building-2" class="w-5 h-5"></i>
                 </div>
                 <div>
-                  <h4 class="text-sm font-bold text-white">Website Company Profile</h4>
-                  <p class="text-xs text-slate-300 mt-0.5">Wajah resmi digital untuk membangun kredibilitas bisnis & instansi.</p>
+                  <h4 class="text-sm font-bold text-white" data-i18n="s1_1_title">Website Company Profile</h4>
+                  <p class="text-xs text-slate-300 mt-0.5" data-i18n="s1_1_sub">Wajah resmi digital untuk membangun kredibilitas bisnis & instansi.</p>
                 </div>
               </div>
               <span class="rotate-icon text-slate-400 shrink-0 p-1">
@@ -325,9 +341,9 @@
               <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-200">
                 <div class="flex items-center gap-1.5 font-semibold text-amber-300 mb-1">
                   <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
-                  <span>💡 Apa ini?:</span>
+                  <span data-i18n="lbl_what">💡 Apa ini?:</span>
                 </div>
-                <p class="text-[11px] leading-relaxed text-amber-100/90">
+                <p class="text-[11px] leading-relaxed text-amber-100/90" data-i18n-html="s1_1_what">
                   Ibarat <strong>"Brosur Resmi Digital Kantor Anda"</strong> yang buka 24 jam nonstop. Calon rekanan, klien B2B, atau investor bisa langsung melihat siapa Anda, legalitas, portofolio karya, dan kontak kantor resmi sehingga bisnis Anda terlihat sangat bonafide dan terpercaya.
                 </p>
               </div>
@@ -335,30 +351,30 @@
               <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-200">
                 <div class="flex items-center gap-1.5 font-semibold text-emerald-300 mb-1">
                   <i data-lucide="sparkle" class="w-3.5 h-3.5"></i>
-                  <span>🏢 Contoh Nyata di Lapangan:</span>
+                  <span data-i18n="lbl_ex">🏢 Contoh Nyata di Lapangan:</span>
                 </div>
-                <p class="text-[11px] leading-relaxed text-emerald-100/90">
+                <p class="text-[11px] leading-relaxed text-emerald-100/90" data-i18n-html="s1_1_ex">
                   Website profil kantor kontraktor/arsitek yang memamerkan foto proyek gedung yang pernah dibangun, website kantor pengacara/konsultan pajak, atau profil pabrik manufaktur untuk ekspor.
                 </p>
               </div>
 
               <div class="flex items-center gap-2 pt-1 text-[11px] text-slate-300">
-                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium">🎯 Paling Cocok:</span>
-                <span>PT, CV, Pabrik, Kantor Konsultan, Sekolah, Yayasan & UMKM yang ingin naik kelas.</span>
+                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium" data-i18n="lbl_fit">🎯 Paling Cocok:</span>
+                <span data-i18n="s1_1_fit">PT, CV, Pabrik, Kantor Konsultan, Sekolah, Yayasan & UMKM yang ingin naik kelas.</span>
               </div>
             </div>
           </div>
 
           <!-- 1.2 Toko Online / E-Commerce -->
-          <div class="service-card glass-card rounded-2xl p-4 transition-all hover:shadow-glow-indigo cursor-pointer" onclick="toggleDetails(this)" data-keywords="toko online ecommerce belanja checkout ongkir jne j&t qris jualan baju fnb brand">
+          <div class="service-card glass-card rounded-2xl p-4 transition-all hover:shadow-glow-indigo cursor-pointer" onclick="toggleDetails(this)" data-keywords="toko online ecommerce belanja checkout ongkir jne j&t qris jualan baju fnb brand online store shipping">
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-start gap-3">
                 <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
                   <i data-lucide="shopping-bag" class="w-5 h-5"></i>
                 </div>
                 <div>
-                  <h4 class="text-sm font-bold text-white">Website Toko Online / E-Commerce</h4>
-                  <p class="text-xs text-slate-300 mt-0.5">Toko online mandiri tanpa potongan komisi marketplace pihak ketiga.</p>
+                  <h4 class="text-sm font-bold text-white" data-i18n="s1_2_title">Website Toko Online / E-Commerce</h4>
+                  <p class="text-xs text-slate-300 mt-0.5" data-i18n="s1_2_sub">Toko online mandiri tanpa potongan komisi marketplace pihak ketiga.</p>
                 </div>
               </div>
               <span class="rotate-icon text-slate-400 shrink-0 p-1">
@@ -370,9 +386,9 @@
               <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-200">
                 <div class="flex items-center gap-1.5 font-semibold text-amber-300 mb-1">
                   <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
-                  <span>💡 Apa ini?:</span>
+                  <span data-i18n="lbl_what">💡 Apa ini?:</span>
                 </div>
-                <p class="text-[11px] leading-relaxed text-amber-100/90">
+                <p class="text-[11px] leading-relaxed text-amber-100/90" data-i18n-html="s1_2_what">
                   Toko milik Anda pribadi! Pembeli bisa memilih warna/ukuran baju, memasukkan ke keranjang belanja, ongkir dihitung otomatis sesuai alamat rumah, lalu bayar pakai QRIS/Transfer. <strong>Uang 100% masuk rekening Anda tanpa dipotong admin 7-10% seperti di marketplace</strong>.
                 </p>
               </div>
@@ -380,16 +396,16 @@
               <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-200">
                 <div class="flex items-center gap-1.5 font-semibold text-emerald-300 mb-1">
                   <i data-lucide="sparkle" class="w-3.5 h-3.5"></i>
-                  <span>🏢 Contoh Nyata di Lapangan:</span>
+                  <span data-i18n="lbl_ex">🏢 Contoh Nyata di Lapangan:</span>
                 </div>
-                <p class="text-[11px] leading-relaxed text-emerald-100/90">
+                <p class="text-[11px] leading-relaxed text-emerald-100/90" data-i18n-html="s1_2_ex">
                   Website brand fashion seperti Erigo, Buttonscarves, atau toko herbal/kosmetik yang pembelinya langsung checkout mandiri di website resmi tanpa harus chat admin WhatsApp satu per satu.
                 </p>
               </div>
 
               <div class="flex items-center gap-2 pt-1 text-[11px] text-slate-300">
-                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium">🎯 Paling Cocok:</span>
-                <span>Brand fashion, produsen makanan/minuman, distributor grosir, toko elektronik & kecantikan.</span>
+                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium" data-i18n="lbl_fit">🎯 Paling Cocok:</span>
+                <span data-i18n="s1_2_fit">Brand fashion, produsen makanan/minuman, distributor grosir, toko elektronik & kecantikan.</span>
               </div>
             </div>
           </div>
@@ -402,8 +418,8 @@
                   <i data-lucide="store" class="w-5 h-5"></i>
                 </div>
                 <div>
-                  <h4 class="text-sm font-bold text-white">Website Marketplace (Multi-Vendor)</h4>
-                  <p class="text-xs text-slate-300 mt-0.5">Wadah jual beli banyak penjual dan pembeli dalam satu platform.</p>
+                  <h4 class="text-sm font-bold text-white" data-i18n="s1_3_title">Website Marketplace (Multi-Vendor)</h4>
+                  <p class="text-xs text-slate-300 mt-0.5" data-i18n="s1_3_sub">Wadah jual beli banyak penjual dan pembeli dalam satu platform.</p>
                 </div>
               </div>
               <span class="rotate-icon text-slate-400 shrink-0 p-1">
@@ -415,9 +431,9 @@
               <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-200">
                 <div class="flex items-center gap-1.5 font-semibold text-amber-300 mb-1">
                   <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
-                  <span>💡 Apa ini?:</span>
+                  <span data-i18n="lbl_what">💡 Apa ini?:</span>
                 </div>
-                <p class="text-[11px] leading-relaxed text-amber-100/90">
+                <p class="text-[11px] leading-relaxed text-amber-100/90" data-i18n-html="s1_3_what">
                   Ibarat membangun <strong>"Mall Digital"</strong> milik Anda sendiri. Siapapun bisa daftar menjadi penjual (buka toko di mall Anda), pembeli bertransaksi aman, dan <strong>Anda sebagai pemilik mall mendapat biaya sewa lapak atau komisi dari setiap transaksi yang terjadi</strong>.
                 </p>
               </div>
@@ -425,30 +441,30 @@
               <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-200">
                 <div class="flex items-center gap-1.5 font-semibold text-emerald-300 mb-1">
                   <i data-lucide="sparkle" class="w-3.5 h-3.5"></i>
-                  <span>🏢 Contoh Nyata di Lapangan:</span>
+                  <span data-i18n="lbl_ex">🏢 Contoh Nyata di Lapangan:</span>
                 </div>
-                <p class="text-[11px] leading-relaxed text-emerald-100/90">
+                <p class="text-[11px] leading-relaxed text-emerald-100/90" data-i18n-html="s1_3_ex">
                   Platform mirip Shopee/Tokopedia versi khusus, seperti: Marketplace hasil tani & sayur langsung dari petani lokal, marketplace jasa tukang bangunan se-kota, atau marketplace produk UMKM daerah binaan Pemda.
                 </p>
               </div>
 
               <div class="flex items-center gap-2 pt-1 text-[11px] text-slate-300">
-                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium">🎯 Paling Cocok:</span>
-                <span>Startup inovatif, koperasi dagang, asosiasi pengusaha, komunitas industri, atau BUMD.</span>
+                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium" data-i18n="lbl_fit">🎯 Paling Cocok:</span>
+                <span data-i18n="s1_3_fit">Startup inovatif, koperasi dagang, asosiasi pengusaha, komunitas industri, atau BUMD.</span>
               </div>
             </div>
           </div>
 
           <!-- 1.4 Booking & Reservasi -->
-          <div class="service-card glass-card rounded-2xl p-4 transition-all hover:shadow-glow-indigo cursor-pointer" onclick="toggleDetails(this)" data-keywords="booking reservasi jadwal jadwal dokter klinik salon hotel lapangan futsal antrian tiket">
+          <div class="service-card glass-card rounded-2xl p-4 transition-all hover:shadow-glow-indigo cursor-pointer" onclick="toggleDetails(this)" data-keywords="booking reservasi jadwal jadwal dokter klinik salon hotel lapangan futsal antrian tiket reservation schedule appointment">
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-start gap-3">
                 <div class="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-400 flex items-center justify-center shrink-0 mt-0.5">
                   <i data-lucide="calendar-check" class="w-5 h-5"></i>
                 </div>
                 <div>
-                  <h4 class="text-sm font-bold text-white">Website Booking & Reservasi</h4>
-                  <p class="text-xs text-slate-300 mt-0.5">Sistem reservasi jadwal otomatis tanpa perlu tanya ketersediaan via WA.</p>
+                  <h4 class="text-sm font-bold text-white" data-i18n="s1_4_title">Website Booking & Reservasi</h4>
+                  <p class="text-xs text-slate-300 mt-0.5" data-i18n="s1_4_sub">Sistem reservasi jadwal otomatis tanpa perlu tanya ketersediaan via WA.</p>
                 </div>
               </div>
               <span class="rotate-icon text-slate-400 shrink-0 p-1">
@@ -460,9 +476,9 @@
               <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-200">
                 <div class="flex items-center gap-1.5 font-semibold text-amber-300 mb-1">
                   <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
-                  <span>💡 Apa ini?:</span>
+                  <span data-i18n="lbl_what">💡 Apa ini?:</span>
                 </div>
-                <p class="text-[11px] leading-relaxed text-amber-100/90">
+                <p class="text-[11px] leading-relaxed text-amber-100/90" data-i18n-html="s1_4_what">
                   Pelanggan tidak perlu lagi chat admin: <em>"Kak, hari Sabtu jam 2 masih ada slot kosong?"</em>. Mereka langsung melihat kalender interaktif, memilih jam yang kosong, membayar DP (uang muka), dan tiket reservasi langsung terkirim otomatis ke email/WhatsApp mereka.
                 </p>
               </div>
@@ -470,30 +486,30 @@
               <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-200">
                 <div class="flex items-center gap-1.5 font-semibold text-emerald-300 mb-1">
                   <i data-lucide="sparkle" class="w-3.5 h-3.5"></i>
-                  <span>🏢 Contoh Nyata di Lapangan:</span>
+                  <span data-i18n="lbl_ex">🏢 Contoh Nyata di Lapangan:</span>
                 </div>
-                <p class="text-[11px] leading-relaxed text-emerald-100/90">
+                <p class="text-[11px] leading-relaxed text-emerald-100/90" data-i18n-html="s1_4_ex">
                   Reservasi kamar hotel/villa, antrian dokter di klinik gigi & kecantikan, sewa lapangan futsal/padel/badminton, booking jadwal potong rambut di barbershop, atau sewa studio foto.
                 </p>
               </div>
 
               <div class="flex items-center gap-2 pt-1 text-[11px] text-slate-300">
-                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium">🎯 Paling Cocok:</span>
-                <span>Klinik kesehatan, salon kecantikan, hotel/homestay, rental studio & arena olahraga.</span>
+                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium" data-i18n="lbl_fit">🎯 Paling Cocok:</span>
+                <span data-i18n="s1_4_fit">Klinik kesehatan, salon kecantikan, hotel/homestay, rental studio & arena olahraga.</span>
               </div>
             </div>
           </div>
 
           <!-- 1.5 Portal Berita -->
-          <div class="service-card glass-card rounded-2xl p-4 transition-all hover:shadow-glow-indigo cursor-pointer" onclick="toggleDetails(this)" data-keywords="portal berita media online artikel blog majalah adsense redaksi jurnalisme berita daerah">
+          <div class="service-card glass-card rounded-2xl p-4 transition-all hover:shadow-glow-indigo cursor-pointer" onclick="toggleDetails(this)" data-keywords="portal berita media online artikel blog majalah adsense redaksi jurnalisme berita daerah news magazine">
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-start gap-3">
                 <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 flex items-center justify-center shrink-0 mt-0.5">
                   <i data-lucide="newspaper" class="w-5 h-5"></i>
                 </div>
                 <div>
-                  <h4 class="text-sm font-bold text-white">Website Portal Berita & Media</h4>
-                  <p class="text-xs text-slate-300 mt-0.5">Media online super cepat, tahan jutaan pembaca & siap monetize iklan.</p>
+                  <h4 class="text-sm font-bold text-white" data-i18n="s1_5_title">Website Portal Berita & Media</h4>
+                  <p class="text-xs text-slate-300 mt-0.5" data-i18n="s1_5_sub">Media online super cepat, tahan jutaan pembaca & siap monetize iklan.</p>
                 </div>
               </div>
               <span class="rotate-icon text-slate-400 shrink-0 p-1">
@@ -505,9 +521,9 @@
               <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-200">
                 <div class="flex items-center gap-1.5 font-semibold text-amber-300 mb-1">
                   <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
-                  <span>💡 Apa ini?:</span>
+                  <span data-i18n="lbl_what">💡 Apa ini?:</span>
                 </div>
-                <p class="text-[11px] leading-relaxed text-amber-100/90">
+                <p class="text-[11px] leading-relaxed text-amber-100/90" data-i18n-html="s1_5_what">
                   Website koran digital modern dengan alur wartawan setor berita, editor menyetujui (approval), dan langsung tayang ke publik. Ringan dibuka di HP meski sinyal lemah, dan sudah disiapkan slot pemasangan banner iklan komersial maupun Google AdSense.
                 </p>
               </div>
@@ -515,30 +531,30 @@
               <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-200">
                 <div class="flex items-center gap-1.5 font-semibold text-emerald-300 mb-1">
                   <i data-lucide="sparkle" class="w-3.5 h-3.5"></i>
-                  <span>🏢 Contoh Nyata di Lapangan:</span>
+                  <span data-i18n="lbl_ex">🏢 Contoh Nyata di Lapangan:</span>
                 </div>
-                <p class="text-[11px] leading-relaxed text-emerald-100/90">
+                <p class="text-[11px] leading-relaxed text-emerald-100/90" data-i18n-html="s1_5_ex">
                   Website sekelas Detik.com atau Kompas.com, portal berita harian seputar Pemkab/Kota, media niche otomotif, atau majalah digital gaya hidup & parenting.
                 </p>
               </div>
 
               <div class="flex items-center gap-2 pt-1 text-[11px] text-slate-300">
-                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium">🎯 Paling Cocok:</span>
-                <span>Perusahaan pers, media komunitas, humas instansi pemerintah, dan pengelola portal hobi.</span>
+                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium" data-i18n="lbl_fit">🎯 Paling Cocok:</span>
+                <span data-i18n="s1_5_fit">Perusahaan pers, media komunitas, humas instansi pemerintah, dan pengelola portal hobi.</span>
               </div>
             </div>
           </div>
 
           <!-- 1.6 Web App & SaaS -->
-          <div class="service-card glass-card rounded-2xl p-4 transition-all hover:shadow-glow-indigo cursor-pointer" onclick="toggleDetails(this)" data-keywords="web app saas software as a service aplikasi browser kasir online langganan bulanan">
+          <div class="service-card glass-card rounded-2xl p-4 transition-all hover:shadow-glow-indigo cursor-pointer" onclick="toggleDetails(this)" data-keywords="web app saas software as a service aplikasi browser kasir online langganan bulanan subscription pos">
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-start gap-3">
                 <div class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 flex items-center justify-center shrink-0 mt-0.5">
                   <i data-lucide="layout-grid" class="w-5 h-5"></i>
                 </div>
                 <div>
-                  <h4 class="text-sm font-bold text-white">Web Application & SaaS</h4>
-                  <p class="text-xs text-slate-300 mt-0.5">Software bisnis canggih di browser tanpa perlu install di komputer.</p>
+                  <h4 class="text-sm font-bold text-white" data-i18n="s1_6_title">Web Application & SaaS</h4>
+                  <p class="text-xs text-slate-300 mt-0.5" data-i18n="s1_6_sub">Software bisnis canggih di browser tanpa perlu install di komputer.</p>
                 </div>
               </div>
               <span class="rotate-icon text-slate-400 shrink-0 p-1">
@@ -550,9 +566,9 @@
               <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-200">
                 <div class="flex items-center gap-1.5 font-semibold text-amber-300 mb-1">
                   <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
-                  <span>💡 Apa ini?:</span>
+                  <span data-i18n="lbl_what">💡 Apa ini?:</span>
                 </div>
-                <p class="text-[11px] leading-relaxed text-amber-100/90">
+                <p class="text-[11px] leading-relaxed text-amber-100/90" data-i18n-html="s1_6_what">
                   Bukan website biasa yang hanya dibaca, tapi <strong>software alat kerja yang berjalan di internet</strong>. Karyawan atau pelanggan cukup buka Chrome di laptop/HP, login, dan langsung bisa bekerja. Biasanya memiliki sistem langganan (misal: bayar Rp 99rb/bulan untuk memakai).
                 </p>
               </div>
@@ -560,30 +576,30 @@
               <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-200">
                 <div class="flex items-center gap-1.5 font-semibold text-emerald-300 mb-1">
                   <i data-lucide="sparkle" class="w-3.5 h-3.5"></i>
-                  <span>🏢 Contoh Nyata di Lapangan:</span>
+                  <span data-i18n="lbl_ex">🏢 Contoh Nyata di Lapangan:</span>
                 </div>
-                <p class="text-[11px] leading-relaxed text-emerald-100/90">
+                <p class="text-[11px] leading-relaxed text-emerald-100/90" data-i18n-html="s1_6_ex">
                   Aplikasi kasir web (seperti Moka / Majoo), software absensi karyawan online, aplikasi pembuatan invoice otomatis untuk UMKM, atau platform ujian sertifikasi online.
                 </p>
               </div>
 
               <div class="flex items-center gap-2 pt-1 text-[11px] text-slate-300">
-                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium">🎯 Paling Cocok:</span>
-                <span>Founder startup teknologi, software vendor, atau perusahaan yang ingin mendigitalisasi operasional internal.</span>
+                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium" data-i18n="lbl_fit">🎯 Paling Cocok:</span>
+                <span data-i18n="s1_6_fit">Founder startup teknologi, software vendor, atau perusahaan yang ingin mendigitalisasi operasional internal.</span>
               </div>
             </div>
           </div>
 
           <!-- 1.7 Sistem Informasi Custom -->
-          <div class="service-card glass-card rounded-2xl p-4 transition-all hover:shadow-glow-indigo cursor-pointer" onclick="toggleDetails(this)" data-keywords="sistem informasi custom unik sekolah ppdb ujian kursus yayasan alur khusus">
+          <div class="service-card glass-card rounded-2xl p-4 transition-all hover:shadow-glow-indigo cursor-pointer" onclick="toggleDetails(this)" data-keywords="sistem informasi custom unik sekolah ppdb ujian kursus yayasan alur khusus information system tailored">
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-start gap-3">
                 <div class="w-10 h-10 rounded-xl bg-teal-500/15 border border-teal-500/30 text-teal-400 flex items-center justify-center shrink-0 mt-0.5">
                   <i data-lucide="cpu" class="w-5 h-5"></i>
                 </div>
                 <div>
-                  <h4 class="text-sm font-bold text-white">Sistem Informasi & Website Custom</h4>
-                  <p class="text-xs text-slate-300 mt-0.5">Dibuat khusus 100% mengikuti aturan main & alur bisnis unik Anda.</p>
+                  <h4 class="text-sm font-bold text-white" data-i18n="s1_7_title">Sistem Informasi & Website Custom</h4>
+                  <p class="text-xs text-slate-300 mt-0.5" data-i18n="s1_7_sub">Dibuat khusus 100% mengikuti aturan main & alur bisnis unik Anda.</p>
                 </div>
               </div>
               <span class="rotate-icon text-slate-400 shrink-0 p-1">
@@ -595,9 +611,9 @@
               <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-200">
                 <div class="flex items-center gap-1.5 font-semibold text-amber-300 mb-1">
                   <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
-                  <span>💡 Apa ini?:</span>
+                  <span data-i18n="lbl_what">💡 Apa ini?:</span>
                 </div>
-                <p class="text-[11px] leading-relaxed text-amber-100/90">
+                <p class="text-[11px] leading-relaxed text-amber-100/90" data-i18n-html="s1_7_what">
                   Jika Anda mencari software di pasaran tapi <em>"tidak ada yang cocok dengan cara kerja kantor kami"</em>, maka ini solusinya! Kami membuatkan sistem dari nol yang tombol, formulir, dan perhitungannya persis seperti kebiasaan bisnis Anda.
                 </p>
               </div>
@@ -605,16 +621,16 @@
               <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-200">
                 <div class="flex items-center gap-1.5 font-semibold text-emerald-300 mb-1">
                   <i data-lucide="sparkle" class="w-3.5 h-3.5"></i>
-                  <span>🏢 Contoh Nyata di Lapangan:</span>
+                  <span data-i18n="lbl_ex">🏢 Contoh Nyata di Lapangan:</span>
                 </div>
-                <p class="text-[11px] leading-relaxed text-emerald-100/90">
+                <p class="text-[11px] leading-relaxed text-emerald-100/90" data-i18n-html="s1_7_ex">
                   Website pendaftaran siswa baru (PPDB) pesantren terpadu, sistem perhitungan komisi bertingkat agen properti, atau sistem pelacakan bantuan sosial organisasi amal.
                 </p>
               </div>
 
               <div class="flex items-center gap-2 pt-1 text-[11px] text-slate-300">
-                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium">🎯 Paling Cocok:</span>
-                <span>Yayasan pendidikan, kampus, rumah sakit, bisnis dengan perhitungan insentif rumit.</span>
+                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium" data-i18n="lbl_fit">🎯 Paling Cocok:</span>
+                <span data-i18n="s1_7_fit">Yayasan pendidikan, kampus, rumah sakit, bisnis dengan perhitungan insentif rumit.</span>
               </div>
             </div>
           </div>
@@ -631,25 +647,25 @@
               📱
             </div>
             <div>
-              <h3 class="text-base font-bold text-white tracking-tight">Aplikasi Mobile (Android & iOS)</h3>
-              <p class="text-[11px] text-slate-400">Aplikasi native & hybrid dengan performa tinggi di genggaman</p>
+              <h3 class="text-base font-bold text-white tracking-tight" data-i18n="sec2_title">Aplikasi Mobile (Android & iOS)</h3>
+              <p class="text-[11px] text-slate-400" data-i18n="sec2_sub">Aplikasi native & hybrid dengan performa tinggi di genggaman</p>
             </div>
           </div>
-          <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-medium">6 Layanan</span>
+          <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-medium" data-i18n="sec2_count">6 Layanan</span>
         </div>
 
         <div class="space-y-3.5">
 
           <!-- 2.1 Android App -->
-          <div class="service-card glass-card rounded-2xl p-4 transition-all hover:shadow-glow-emerald cursor-pointer" onclick="toggleDetails(this)" data-keywords="android play store google play hp samsung xiaomi oppo vivo kurir sales lapangan">
+          <div class="service-card glass-card rounded-2xl p-4 transition-all hover:shadow-glow-emerald cursor-pointer" onclick="toggleDetails(this)" data-keywords="android play store google play hp samsung xiaomi oppo vivo kurir sales lapangan mobile app">
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-start gap-3">
                 <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
                   <i data-lucide="smartphone" class="w-5 h-5"></i>
                 </div>
                 <div>
-                  <h4 class="text-sm font-bold text-white">Aplikasi Android</h4>
-                  <p class="text-xs text-slate-300 mt-0.5">Menjangkau pasar terbesar di Indonesia (+85% pengguna smartphone).</p>
+                  <h4 class="text-sm font-bold text-white" data-i18n="s2_1_title">Aplikasi Android</h4>
+                  <p class="text-xs text-slate-300 mt-0.5" data-i18n="s2_1_sub">Menjangkau pasar terbesar di Indonesia (+85% pengguna smartphone).</p>
                 </div>
               </div>
               <span class="rotate-icon text-slate-400 shrink-0 p-1">
@@ -661,9 +677,9 @@
               <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-200">
                 <div class="flex items-center gap-1.5 font-semibold text-amber-300 mb-1">
                   <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
-                  <span>💡 Apa ini?:</span>
+                  <span data-i18n="lbl_what">💡 Apa ini?:</span>
                 </div>
-                <p class="text-[11px] leading-relaxed text-amber-100/90">
+                <p class="text-[11px] leading-relaxed text-amber-100/90" data-i18n-html="s2_1_what">
                   Aplikasi resmi yang diunggah ke Google Play Store untuk pengguna HP Samsung, Xiaomi, Oppo, Vivo, dll. Sangat pas untuk menjangkau masyarakat luas di semua kalangan tanpa kendala jenis HP.
                 </p>
               </div>
@@ -671,16 +687,16 @@
               <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-200">
                 <div class="flex items-center gap-1.5 font-semibold text-emerald-300 mb-1">
                   <i data-lucide="sparkle" class="w-3.5 h-3.5"></i>
-                  <span>🏢 Contoh Nyata di Lapangan:</span>
+                  <span data-i18n="lbl_ex">🏢 Contoh Nyata di Lapangan:</span>
                 </div>
-                <p class="text-[11px] leading-relaxed text-emerald-100/90">
+                <p class="text-[11px] leading-relaxed text-emerald-100/90" data-i18n-html="s2_1_ex">
                   Aplikasi absensi foto selfie sales keliling, aplikasi input orderan supir logistik di lapangan, atau aplikasi katalog agen distributor di daerah.
                 </p>
               </div>
 
               <div class="flex items-center gap-2 pt-1 text-[11px] text-slate-300">
-                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium">🎯 Paling Cocok:</span>
-                <span>Bisnis mass-market, operasional lapangan, retail, logistik & kurir.</span>
+                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium" data-i18n="lbl_fit">🎯 Paling Cocok:</span>
+                <span data-i18n="s2_1_fit">Bisnis mass-market, operasional lapangan, retail, logistik & kurir.</span>
               </div>
             </div>
           </div>
@@ -693,8 +709,8 @@
                   <i data-lucide="apple" class="w-5 h-5"></i>
                 </div>
                 <div>
-                  <h4 class="text-sm font-bold text-white">Aplikasi iOS (iPhone & iPad)</h4>
-                  <p class="text-xs text-slate-300 mt-0.5">Menyasar segmen premium dengan standar visual & keamanan tertinggi.</p>
+                  <h4 class="text-sm font-bold text-white" data-i18n="s2_2_title">Aplikasi iOS (iPhone & iPad)</h4>
+                  <p class="text-xs text-slate-300 mt-0.5" data-i18n="s2_2_sub">Menyasar segmen premium dengan standar visual & keamanan tertinggi.</p>
                 </div>
               </div>
               <span class="rotate-icon text-slate-400 shrink-0 p-1">
@@ -706,9 +722,9 @@
               <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-200">
                 <div class="flex items-center gap-1.5 font-semibold text-amber-300 mb-1">
                   <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
-                  <span>💡 Apa ini?:</span>
+                  <span data-i18n="lbl_what">💡 Apa ini?:</span>
                 </div>
-                <p class="text-[11px] leading-relaxed text-amber-100/90">
+                <p class="text-[11px] leading-relaxed text-amber-100/90" data-i18n-html="s2_2_what">
                   Aplikasi khusus di Apple App Store untuk pengguna iPhone & iPad. Pengguna iPhone dikenal memiliki daya beli lebih tinggi (high purchasing power), sehingga aplikasi ini memberi citra sangat eksklusif dan profesional.
                 </p>
               </div>
@@ -716,22 +732,22 @@
               <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-200">
                 <div class="flex items-center gap-1.5 font-semibold text-emerald-300 mb-1">
                   <i data-lucide="sparkle" class="w-3.5 h-3.5"></i>
-                  <span>🏢 Contoh Nyata di Lapangan:</span>
+                  <span data-i18n="lbl_ex">🏢 Contoh Nyata di Lapangan:</span>
                 </div>
-                <p class="text-[11px] leading-relaxed text-emerald-100/90">
+                <p class="text-[11px] leading-relaxed text-emerald-100/90" data-i18n-html="s2_2_ex">
                   Aplikasi membership klinik estetika kecantikan mewah, aplikasi investasi properti/emas, atau aplikasi dashboard khusus jajaran direksi/eksekutif.
                 </p>
               </div>
 
               <div class="flex items-center gap-2 pt-1 text-[11px] text-slate-300">
-                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium">🎯 Paling Cocok:</span>
-                <span>Brand premium, klinik kecantikan, gym eksklusif, fintech & produk lifestyle.</span>
+                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium" data-i18n="lbl_fit">🎯 Paling Cocok:</span>
+                <span data-i18n="s2_2_fit">Brand premium, klinik kecantikan, gym eksklusif, fintech & produk lifestyle.</span>
               </div>
             </div>
           </div>
 
           <!-- 2.3 Android & iOS Sekaligus (Cross-Platform) -->
-          <div class="service-card glass-card rounded-2xl p-4 transition-all hover:shadow-glow-emerald cursor-pointer" onclick="toggleDetails(this)" data-keywords="android dan ios hybrid cross platform flutter react native hemat biaya satu kali buat">
+          <div class="service-card glass-card rounded-2xl p-4 transition-all hover:shadow-glow-emerald cursor-pointer" onclick="toggleDetails(this)" data-keywords="android dan ios hybrid cross platform flutter react native hemat biaya satu kali buat cost effective">
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-start gap-3">
                 <div class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 flex items-center justify-center shrink-0 mt-0.5">
@@ -739,10 +755,10 @@
                 </div>
                 <div>
                   <div class="flex items-center gap-1.5">
-                    <h4 class="text-sm font-bold text-white">Aplikasi Android & iOS (Sekaligus)</h4>
-                    <span class="text-[9px] px-1.5 py-0.2 rounded bg-brand-500/20 text-brand-300 font-semibold">Paling Diminati</span>
+                    <h4 class="text-sm font-bold text-white" data-i18n="s2_3_title">Aplikasi Android & iOS (Sekaligus)</h4>
+                    <span class="text-[9px] px-1.5 py-0.2 rounded bg-brand-500/20 text-brand-300 font-semibold" data-i18n="s2_3_badge">Paling Diminati</span>
                   </div>
-                  <p class="text-xs text-slate-300 mt-0.5">1 kali bangun, langsung rilis di Google Play Store & Apple App Store.</p>
+                  <p class="text-xs text-slate-300 mt-0.5" data-i18n="s2_3_sub">1 kali bangun, langsung rilis di Google Play Store & Apple App Store.</p>
                 </div>
               </div>
               <span class="rotate-icon text-slate-400 shrink-0 p-1">
@@ -754,9 +770,9 @@
               <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-200">
                 <div class="flex items-center gap-1.5 font-semibold text-amber-300 mb-1">
                   <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
-                  <span>💡 Apa ini?:</span>
+                  <span data-i18n="lbl_what">💡 Apa ini?:</span>
                 </div>
-                <p class="text-[11px] leading-relaxed text-amber-100/90">
+                <p class="text-[11px] leading-relaxed text-amber-100/90" data-i18n-html="s2_3_what">
                   Dulu, membuat aplikasi di Android dan iPhone harus bayar 2 kali dan tim programmer terpisah. Dengan teknologi modern (Flutter / React Native) yang kami gunakan, <strong>Anda hemat biaya hingga 40-50%</strong> karena sekali buat langsung jadi untuk kedua jenis HP dengan kualitas sama mulusnya!
                 </p>
               </div>
@@ -764,30 +780,30 @@
               <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-200">
                 <div class="flex items-center gap-1.5 font-semibold text-emerald-300 mb-1">
                   <i data-lucide="sparkle" class="w-3.5 h-3.5"></i>
-                  <span>🏢 Contoh Nyata di Lapangan:</span>
+                  <span data-i18n="lbl_ex">🏢 Contoh Nyata di Lapangan:</span>
                 </div>
-                <p class="text-[11px] leading-relaxed text-emerald-100/90">
+                <p class="text-[11px] leading-relaxed text-emerald-100/90" data-i18n-html="s2_3_ex">
                   Aplikasi seperti MyTelkomsel, Instagram, atau Tokopedia yang tampilannya di HP Samsung dan iPhone seragam dan sama-sama responsif.
                 </p>
               </div>
 
               <div class="flex items-center gap-2 pt-1 text-[11px] text-slate-300">
-                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium">🎯 Paling Cocok:</span>
-                <span>Mayoritas bisnis & startup yang ingin efisiensi budget namun hasil maksimal di dua platform.</span>
+                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium" data-i18n="lbl_fit">🎯 Paling Cocok:</span>
+                <span data-i18n="s2_3_fit">Mayoritas bisnis & startup yang ingin efisiensi budget namun hasil maksimal di dua platform.</span>
               </div>
             </div>
           </div>
 
           <!-- 2.4 Membership & Subscription -->
-          <div class="service-card glass-card rounded-2xl p-4 transition-all hover:shadow-glow-emerald cursor-pointer" onclick="toggleDetails(this)" data-keywords="membership subscription kartu member kumpul poin loyalti diskon voucher langganan starbucks">
+          <div class="service-card glass-card rounded-2xl p-4 transition-all hover:shadow-glow-emerald cursor-pointer" onclick="toggleDetails(this)" data-keywords="membership subscription kartu member kumpul poin loyalti diskon voucher langganan starbucks loyalty points">
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-start gap-3">
                 <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
                   <i data-lucide="badge-percent" class="w-5 h-5"></i>
                 </div>
                 <div>
-                  <h4 class="text-sm font-bold text-white">Aplikasi Membership & Subscription</h4>
-                  <p class="text-xs text-slate-300 mt-0.5">Kunci pelanggan agar terus belanja ulang dengan sistem poin & loyalti.</p>
+                  <h4 class="text-sm font-bold text-white" data-i18n="s2_4_title">Aplikasi Membership & Subscription</h4>
+                  <p class="text-xs text-slate-300 mt-0.5" data-i18n="s2_4_sub">Kunci pelanggan agar terus belanja ulang dengan sistem poin & loyalti.</p>
                 </div>
               </div>
               <span class="rotate-icon text-slate-400 shrink-0 p-1">
@@ -799,9 +815,9 @@
               <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-200">
                 <div class="flex items-center gap-1.5 font-semibold text-amber-300 mb-1">
                   <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
-                  <span>💡 Apa ini?:</span>
+                  <span data-i18n="lbl_what">💡 Apa ini?:</span>
                 </div>
-                <p class="text-[11px] leading-relaxed text-amber-100/90">
+                <p class="text-[11px] leading-relaxed text-amber-100/90" data-i18n-html="s2_4_what">
                   Menggantikan kartu member fisik berbahan plastik yang sering hilang. Di HP pelanggan, aplikasi ini mencatat poin setiap kali belanja, memberikan voucher diskon ulang tahun, tier level (Silver, Gold, Platinum), atau tagihan langganan konten bulanan secara otomatis.
                 </p>
               </div>
@@ -809,30 +825,30 @@
               <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-200">
                 <div class="flex items-center gap-1.5 font-semibold text-emerald-300 mb-1">
                   <i data-lucide="sparkle" class="w-3.5 h-3.5"></i>
-                  <span>🏢 Contoh Nyata di Lapangan:</span>
+                  <span data-i18n="lbl_ex">🏢 Contoh Nyata di Lapangan:</span>
                 </div>
-                <p class="text-[11px] leading-relaxed text-emerald-100/90">
+                <p class="text-[11px] leading-relaxed text-emerald-100/90" data-i18n-html="s2_4_ex">
                   Aplikasi Starbucks Rewards / Kopi Kenangan (kumpul poin dapat kopi gratis), aplikasi member gym/fitness (scan barcode masuk pintu), atau aplikasi bimbel berlangganan video materi.
                 </p>
               </div>
 
               <div class="flex items-center gap-2 pt-1 text-[11px] text-slate-300">
-                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium">🎯 Paling Cocok:</span>
-                <span>Cafe, resto, gym, klinik kecantikan, barbershop, komunitas berbayar, & kursus online.</span>
+                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium" data-i18n="lbl_fit">🎯 Paling Cocok:</span>
+                <span data-i18n="s2_4_fit">Cafe, resto, gym, klinik kecantikan, barbershop, komunitas berbayar, & kursus online.</span>
               </div>
             </div>
           </div>
 
           <!-- 2.5 Aplikasi Penjualan & Marketplace Mobile -->
-          <div class="service-card glass-card rounded-2xl p-4 transition-all hover:shadow-glow-emerald cursor-pointer" onclick="toggleDetails(this)" data-keywords="aplikasi penjualan mobile belanja di hp katalog grosir reseller b2b mobile store">
+          <div class="service-card glass-card rounded-2xl p-4 transition-all hover:shadow-glow-emerald cursor-pointer" onclick="toggleDetails(this)" data-keywords="aplikasi penjualan mobile belanja di hp katalog grosir reseller b2b mobile store retail commerce">
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-start gap-3">
                 <div class="w-10 h-10 rounded-xl bg-pink-500/15 border border-pink-500/30 text-pink-400 flex items-center justify-center shrink-0 mt-0.5">
                   <i data-lucide="shopping-cart" class="w-5 h-5"></i>
                 </div>
                 <div>
-                  <h4 class="text-sm font-bold text-white">Aplikasi Penjualan & Marketplace Mobile</h4>
-                  <p class="text-xs text-slate-300 mt-0.5">Toko Anda selalu ada di saku pelanggan dengan kemudahan belanja 1-klik.</p>
+                  <h4 class="text-sm font-bold text-white" data-i18n="s2_5_title">Aplikasi Penjualan & Marketplace Mobile</h4>
+                  <p class="text-xs text-slate-300 mt-0.5" data-i18n="s2_5_sub">Toko Anda selalu ada di saku pelanggan dengan kemudahan belanja 1-klik.</p>
                 </div>
               </div>
               <span class="rotate-icon text-slate-400 shrink-0 p-1">
@@ -844,9 +860,9 @@
               <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-200">
                 <div class="flex items-center gap-1.5 font-semibold text-amber-300 mb-1">
                   <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
-                  <span>💡 Apa ini?:</span>
+                  <span data-i18n="lbl_what">💡 Apa ini?:</span>
                 </div>
-                <p class="text-[11px] leading-relaxed text-amber-100/90">
+                <p class="text-[11px] leading-relaxed text-amber-100/90" data-i18n-html="s2_5_what">
                   Pelanggan atau reseller tidak perlu buka browser lagi. Mereka tinggal ketuk ikon aplikasi Anda di layar HP, langsung lihat katalog barang terbaru, dapat notifikasi diskon flash sale, dan repeat order dalam hitungan detik.
                 </p>
               </div>
@@ -854,30 +870,30 @@
               <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-200">
                 <div class="flex items-center gap-1.5 font-semibold text-emerald-300 mb-1">
                   <i data-lucide="sparkle" class="w-3.5 h-3.5"></i>
-                  <span>🏢 Contoh Nyata di Lapangan:</span>
+                  <span data-i18n="lbl_ex">🏢 Contoh Nyata di Lapangan:</span>
                 </div>
-                <p class="text-[11px] leading-relaxed text-emerald-100/90">
+                <p class="text-[11px] leading-relaxed text-emerald-100/90" data-i18n-html="s2_5_ex">
                   Aplikasi belanja Sayurbox atau Zalora di HP, atau aplikasi khusus para toko pengecer memesan stok barang ke distributor sembako tanpa menunggu sales datang.
                 </p>
               </div>
 
               <div class="flex items-center gap-2 pt-1 text-[11px] text-slate-300">
-                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium">🎯 Paling Cocok:</span>
-                <span>Distributor sembako, pemilik brand pakaian, toko bahan bangunan dengan reseller banyak.</span>
+                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium" data-i18n="lbl_fit">🎯 Paling Cocok:</span>
+                <span data-i18n="s2_5_fit">Distributor sembako, pemilik brand pakaian, toko bahan bangunan dengan reseller banyak.</span>
               </div>
             </div>
           </div>
 
           <!-- 2.6 Aplikasi Fitur Pembayaran, GPS & Notifikasi -->
-          <div class="service-card glass-card rounded-2xl p-4 transition-all hover:shadow-glow-emerald cursor-pointer" onclick="toggleDetails(this)" data-keywords="gps peta lokasi tracking notifikasi lonceng bayar qris gojek grab live map radius">
+          <div class="service-card glass-card rounded-2xl p-4 transition-all hover:shadow-glow-emerald cursor-pointer" onclick="toggleDetails(this)" data-keywords="gps peta lokasi tracking notifikasi lonceng bayar qris gojek grab live map radius push notification payment">
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-start gap-3">
                 <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 flex items-center justify-center shrink-0 mt-0.5">
                   <i data-lucide="navigation" class="w-5 h-5"></i>
                 </div>
                 <div>
-                  <h4 class="text-sm font-bold text-white">Fitur Pintar: Pembayaran, GPS & Notifikasi</h4>
-                  <p class="text-xs text-slate-300 mt-0.5">Kemampuan aplikasi sekelas Gojek/Grab untuk kemudahan interaksi pengguna.</p>
+                  <h4 class="text-sm font-bold text-white" data-i18n="s2_6_title">Fitur Pintar: Pembayaran, GPS & Notifikasi</h4>
+                  <p class="text-xs text-slate-300 mt-0.5" data-i18n="s2_6_sub">Kemampuan aplikasi sekelas Gojek/Grab untuk kemudahan interaksi pengguna.</p>
                 </div>
               </div>
               <span class="rotate-icon text-slate-400 shrink-0 p-1">
@@ -889,9 +905,9 @@
               <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-200">
                 <div class="flex items-center gap-1.5 font-semibold text-amber-300 mb-1">
                   <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
-                  <span>💡 Apa ini?:</span>
+                  <span data-i18n="lbl_what">💡 Apa ini?:</span>
                 </div>
-                <p class="text-[11px] leading-relaxed text-amber-100/90">
+                <p class="text-[11px] leading-relaxed text-amber-100/90" data-i18n-html="s2_6_what">
                   Fitur-fitur canggih yang membuat aplikasi Anda terasa "hidup":
                   <br>• <strong>GPS & Peta:</strong> Mengetahui posisi barang/kurir secara live atau kunci radius absensi kerja.
                   <br>• <strong>Notifikasi Pop-up (Push Notification):</strong> Pesan promo langsung muncul dan berdering di layar HP pengguna seperti pesan WhatsApp.
@@ -902,16 +918,16 @@
               <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-200">
                 <div class="flex items-center gap-1.5 font-semibold text-emerald-300 mb-1">
                   <i data-lucide="sparkle" class="w-3.5 h-3.5"></i>
-                  <span>🏢 Contoh Nyata di Lapangan:</span>
+                  <span data-i18n="lbl_ex">🏢 Contoh Nyata di Lapangan:</span>
                 </div>
-                <p class="text-[11px] leading-relaxed text-emerald-100/90">
+                <p class="text-[11px] leading-relaxed text-emerald-100/90" data-i18n-html="s2_6_ex">
                   Aplikasi jasa service AC panggilan (pelacak teknisi otw via peta GPS), aplikasi antar katering sekolah, atau absensi karyawan yang hanya bisa absen jika sudah berada dalam radius 50 meter dari kantor.
                 </p>
               </div>
 
               <div class="flex items-center gap-2 pt-1 text-[11px] text-slate-300">
-                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium">🎯 Paling Cocok:</span>
-                <span>Jasa panggilan teknisi, armada ekspedisi/truk, delivery lokal, & manajemen absensi kantor.</span>
+                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium" data-i18n="lbl_fit">🎯 Paling Cocok:</span>
+                <span data-i18n="s2_6_fit">Jasa panggilan teknisi, armada ekspedisi/truk, delivery lokal, & manajemen absensi kantor.</span>
               </div>
             </div>
           </div>
@@ -928,25 +944,25 @@
               ⚙️
             </div>
             <div>
-              <h3 class="text-base font-bold text-white tracking-tight">Sistem & Integrasi Bisnis</h3>
-              <p class="text-[11px] text-slate-400">Otomatisasi alur kerja agar bisnis jalan tanpa ribet</p>
+              <h3 class="text-base font-bold text-white tracking-tight" data-i18n="sec3_title">Sistem & Integrasi Bisnis</h3>
+              <p class="text-[11px] text-slate-400" data-i18n="sec3_sub">Otomatisasi alur kerja agar bisnis jalan tanpa ribet</p>
             </div>
           </div>
-          <span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 font-medium">7 Layanan</span>
+          <span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 font-medium" data-i18n="sec3_count">7 Layanan</span>
         </div>
 
         <div class="space-y-3.5">
 
           <!-- 3.1 Sistem Manajemen Perusahaan -->
-          <div class="service-card glass-card rounded-2xl p-4 transition-all hover:shadow-glow-amber cursor-pointer" onclick="toggleDetails(this)" data-keywords="sistem manajemen perusahaan operasional surat menyurat cuti approval internal inventaris kantor">
+          <div class="service-card glass-card rounded-2xl p-4 transition-all hover:shadow-glow-amber cursor-pointer" onclick="toggleDetails(this)" data-keywords="sistem manajemen perusahaan operasional surat menyurat cuti approval internal inventaris kantor company management operations">
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-start gap-3">
                 <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
                   <i data-lucide="briefcase" class="w-5 h-5"></i>
                 </div>
                 <div>
-                  <h4 class="text-sm font-bold text-white">Sistem Manajemen Perusahaan</h4>
-                  <p class="text-xs text-slate-300 mt-0.5">Pusat kendali operasional internal tanpa kertas & tanpa drama chat WA tercecer.</p>
+                  <h4 class="text-sm font-bold text-white" data-i18n="s3_1_title">Sistem Manajemen Perusahaan</h4>
+                  <p class="text-xs text-slate-300 mt-0.5" data-i18n="s3_1_sub">Pusat kendali operasional internal tanpa kertas & tanpa drama chat WA tercecer.</p>
                 </div>
               </div>
               <span class="rotate-icon text-slate-400 shrink-0 p-1">
@@ -958,9 +974,9 @@
               <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-200">
                 <div class="flex items-center gap-1.5 font-semibold text-amber-300 mb-1">
                   <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
-                  <span>💡 Apa ini?:</span>
+                  <span data-i18n="lbl_what">💡 Apa ini?:</span>
                 </div>
-                <p class="text-[11px] leading-relaxed text-amber-100/90">
+                <p class="text-[11px] leading-relaxed text-amber-100/90" data-i18n-html="s3_1_what">
                   Semua urusan internal kantor dipindahkan ke sistem rapi: pengajuan cuti karyawan, reimburse uang bensin, klaim pengeluaran kas kecil, hingga peminjaman laptop/mobil kantor. Atasan tinggal buka HP dan klik tombol <strong>"Setujui"</strong> dalam 3 detik.
                 </p>
               </div>
@@ -968,30 +984,30 @@
               <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-200">
                 <div class="flex items-center gap-1.5 font-semibold text-emerald-300 mb-1">
                   <i data-lucide="sparkle" class="w-3.5 h-3.5"></i>
-                  <span>🏢 Contoh Nyata di Lapangan:</span>
+                  <span data-i18n="lbl_ex">🏢 Contoh Nyata di Lapangan:</span>
                 </div>
-                <p class="text-[11px] leading-relaxed text-emerald-100/90">
+                <p class="text-[11px] leading-relaxed text-emerald-100/90" data-i18n-html="s3_1_ex">
                   Staf lapangan butuh uang muka pembelian material proyek sebesar Rp 5 juta. Pengajuan dilakukan lewat aplikasi, manajer dan bagian keuangan approve bertingkat secara digital dengan riwayat yang tidak bisa dipalsukan.
                 </p>
               </div>
 
               <div class="flex items-center gap-2 pt-1 text-[11px] text-slate-300">
-                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium">🎯 Paling Cocok:</span>
-                <span>Perusahaan dengan 10+ staf, kantor kontraktor, cabang kantor daerah, pabrik.</span>
+                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium" data-i18n="lbl_fit">🎯 Paling Cocok:</span>
+                <span data-i18n="s3_1_fit">Perusahaan dengan 10+ staf, kantor kontraktor, cabang kantor daerah, pabrik.</span>
               </div>
             </div>
           </div>
 
           <!-- 3.2 Dashboard Admin -->
-          <div class="service-card glass-card rounded-2xl p-4 transition-all hover:shadow-glow-amber cursor-pointer" onclick="toggleDetails(this)" data-keywords="dashboard admin grafik omzet bos owner laporan keuangan visual kpi performa">
+          <div class="service-card glass-card rounded-2xl p-4 transition-all hover:shadow-glow-amber cursor-pointer" onclick="toggleDetails(this)" data-keywords="dashboard admin grafik omzet bos owner laporan keuangan visual kpi performa analytics report">
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-start gap-3">
                 <div class="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-500/30 text-blue-400 flex items-center justify-center shrink-0 mt-0.5">
                   <i data-lucide="line-chart" class="w-5 h-5"></i>
                 </div>
                 <div>
-                  <h4 class="text-sm font-bold text-white">Dashboard Admin & Analytics</h4>
-                  <p class="text-xs text-slate-300 mt-0.5">Spidometer bisnis untuk pemilik usaha memantau kinerja secara live.</p>
+                  <h4 class="text-sm font-bold text-white" data-i18n="s3_2_title">Dashboard Admin & Analytics</h4>
+                  <p class="text-xs text-slate-300 mt-0.5" data-i18n="s3_2_sub">Spidometer bisnis untuk pemilik usaha memantau kinerja secara live.</p>
                 </div>
               </div>
               <span class="rotate-icon text-slate-400 shrink-0 p-1">
@@ -1003,9 +1019,9 @@
               <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-200">
                 <div class="flex items-center gap-1.5 font-semibold text-amber-300 mb-1">
                   <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
-                  <span>💡 Apa ini?:</span>
+                  <span data-i18n="lbl_what">💡 Apa ini?:</span>
                 </div>
-                <p class="text-[11px] leading-relaxed text-amber-100/90">
+                <p class="text-[11px] leading-relaxed text-amber-100/90" data-i18n-html="s3_2_what">
                   Ibarat <strong>"Spidometer & Layar Navigasi di Mobil"</strong>. Sebagai pemilik bisnis, Anda tidak perlu lagi pusing membaca ratusan baris Excel. Begitu Anda buka dashboard, langsung tersaji grafik warna-warni: omzet hari ini, cabang mana yang paling untung, produk apa yang mau habis stoknya, dan sales mana yang paling rajin.
                 </p>
               </div>
@@ -1013,30 +1029,30 @@
               <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-200">
                 <div class="flex items-center gap-1.5 font-semibold text-emerald-300 mb-1">
                   <i data-lucide="sparkle" class="w-3.5 h-3.5"></i>
-                  <span>🏢 Contoh Nyata di Lapangan:</span>
+                  <span data-i18n="lbl_ex">🏢 Contoh Nyata di Lapangan:</span>
                 </div>
-                <p class="text-[11px] leading-relaxed text-emerald-100/90">
+                <p class="text-[11px] leading-relaxed text-emerald-100/90" data-i18n-html="s3_2_ex">
                   Pemilik 5 cabang restoran melihat di HP-nya cabang mana yang ramai sore ini, menu apa yang paling laku, dan perbandingan omzet bulan ini dibanding bulan lalu secara real-time.
                 </p>
               </div>
 
               <div class="flex items-center gap-2 pt-1 text-[11px] text-slate-300">
-                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium">🎯 Paling Cocok:</span>
-                <span>Owner bisnis, direktur, manajer operasional yang butuh data cepat untuk mengambil keputusan.</span>
+                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium" data-i18n="lbl_fit">🎯 Paling Cocok:</span>
+                <span data-i18n="s3_2_fit">Owner bisnis, direktur, manajer operasional yang butuh data cepat untuk mengambil keputusan.</span>
               </div>
             </div>
           </div>
 
           <!-- 3.3 Sistem ERP & CRM -->
-          <div class="service-card glass-card rounded-2xl p-4 transition-all hover:shadow-glow-amber cursor-pointer" onclick="toggleDetails(this)" data-keywords="erp crm stok gudang sinkron otomatis riwayat pelanggan sales follow up akuntansi cabang">
+          <div class="service-card glass-card rounded-2xl p-4 transition-all hover:shadow-glow-amber cursor-pointer" onclick="toggleDetails(this)" data-keywords="erp crm stok gudang sinkron otomatis riwayat pelanggan sales follow up akuntansi cabang inventory warehouse">
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-start gap-3">
                 <div class="w-10 h-10 rounded-xl bg-purple-500/15 border border-purple-500/30 text-purple-400 flex items-center justify-center shrink-0 mt-0.5">
                   <i data-lucide="git-merge" class="w-5 h-5"></i>
                 </div>
                 <div>
-                  <h4 class="text-sm font-bold text-white">Sistem ERP & CRM Terpadu</h4>
-                  <p class="text-xs text-slate-300 mt-0.5">Integrasikan stok barang, akuntansi, dan relasi pelanggan dalam 1 pintu.</p>
+                  <h4 class="text-sm font-bold text-white" data-i18n="s3_3_title">Sistem ERP & CRM Terpadu</h4>
+                  <p class="text-xs text-slate-300 mt-0.5" data-i18n="s3_3_sub">Integrasikan stok barang, akuntansi, dan relasi pelanggan dalam 1 pintu.</p>
                 </div>
               </div>
               <span class="rotate-icon text-slate-400 shrink-0 p-1">
@@ -1048,9 +1064,9 @@
               <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-200">
                 <div class="flex items-center gap-1.5 font-semibold text-amber-300 mb-1">
                   <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
-                  <span>💡 Apa ini?:</span>
+                  <span data-i18n="lbl_what">💡 Apa ini?:</span>
                 </div>
-                <p class="text-[11px] leading-relaxed text-amber-100/90">
+                <p class="text-[11px] leading-relaxed text-amber-100/90" data-i18n-html="s3_3_what">
                   • <strong>ERP (Urusan Internal & Gudang):</strong> Begitu ada kasir menjual 1 barang, stok di gudang otomatis terpotong, faktur pembelian bahan baku otomatis tercatat, dan laporan laba-rugi akuntansi langsung terupdate tanpa input manual ulang.<br>
                   • <strong>CRM (Urusan Pelanggan & Sales):</strong> Mencatat nama calon klien, riwayat pembicaraan telepon/WA, status deal, dan jadwal follow-up agar tim sales tidak lupa mengejar prospek.
                 </p>
@@ -1059,30 +1075,30 @@
               <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-200">
                 <div class="flex items-center gap-1.5 font-semibold text-emerald-300 mb-1">
                   <i data-lucide="sparkle" class="w-3.5 h-3.5"></i>
-                  <span>🏢 Contoh Nyata di Lapangan:</span>
+                  <span data-i18n="lbl_ex">🏢 Contoh Nyata di Lapangan:</span>
                 </div>
-                <p class="text-[11px] leading-relaxed text-emerald-100/90">
+                <p class="text-[11px] leading-relaxed text-emerald-100/90" data-i18n-html="s3_3_ex">
                   Toko grosir bahan bangunan 3 cabang: Kasir di cabang A menjual 50 sak semen, otomatis sistem memberi peringatan bahwa stok gudang pusat sisa sedikit dan perlu PO ke pabrik semen.
                 </p>
               </div>
 
               <div class="flex items-center gap-2 pt-1 text-[11px] text-slate-300">
-                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium">🎯 Paling Cocok:</span>
-                <span>Pabrik, distributor grosir, agen properti, toko retail multi-cabang, klinik berjejaring.</span>
+                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium" data-i18n="lbl_fit">🎯 Paling Cocok:</span>
+                <span data-i18n="s3_3_fit">Pabrik, distributor grosir, agen properti, toko retail multi-cabang, klinik berjejaring.</span>
               </div>
             </div>
           </div>
 
           <!-- 3.4 Payment Gateway -->
-          <div class="service-card glass-card rounded-2xl p-4 transition-all hover:shadow-glow-amber cursor-pointer" onclick="toggleDetails(this)" data-keywords="payment gateway pembayaran qris transfer bca mandiri bni bri gopay ovo shopeepay otomatis cek mutasi xendit midtrans">
+          <div class="service-card glass-card rounded-2xl p-4 transition-all hover:shadow-glow-amber cursor-pointer" onclick="toggleDetails(this)" data-keywords="payment gateway pembayaran qris transfer bca mandiri bni bri gopay ovo shopeepay otomatis cek mutasi xendit midtrans stripe">
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-start gap-3">
                 <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
                   <i data-lucide="qr-code" class="w-5 h-5"></i>
                 </div>
                 <div>
-                  <h4 class="text-sm font-bold text-white">Integrasi Payment Gateway Otomatis</h4>
-                  <p class="text-xs text-slate-300 mt-0.5">Terima pembayaran QRIS, Virtual Account & Kartu Kredit tanpa cek manual.</p>
+                  <h4 class="text-sm font-bold text-white" data-i18n="s3_4_title">Integrasi Payment Gateway Otomatis</h4>
+                  <p class="text-xs text-slate-300 mt-0.5" data-i18n="s3_4_sub">Terima pembayaran QRIS, Virtual Account & Kartu Kredit tanpa cek manual.</p>
                 </div>
               </div>
               <span class="rotate-icon text-slate-400 shrink-0 p-1">
@@ -1094,9 +1110,9 @@
               <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-200">
                 <div class="flex items-center gap-1.5 font-semibold text-amber-300 mb-1">
                   <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
-                  <span>💡 Apa ini?:</span>
+                  <span data-i18n="lbl_what">💡 Apa ini?:</span>
                 </div>
-                <p class="text-[11px] leading-relaxed text-amber-100/90">
+                <p class="text-[11px] leading-relaxed text-amber-100/90" data-i18n-html="s3_4_what">
                   Tinggalkan zaman kuno di mana Anda harus mengecek mutasi m-banking satu per satu dan mencocokkan struk transfer palsu! Dengan sistem ini, pelanggan scan <strong>QRIS</strong> atau bayar via <strong>BCA/Mandiri Virtual Account</strong>, dalam 2 detik sistem otomatis mendeteksi uang masuk dan status pesanan langsung berubah jadi <strong>"Lunas"</strong>.
                 </p>
               </div>
@@ -1104,30 +1120,30 @@
               <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-200">
                 <div class="flex items-center gap-1.5 font-semibold text-emerald-300 mb-1">
                   <i data-lucide="sparkle" class="w-3.5 h-3.5"></i>
-                  <span>🏢 Contoh Nyata di Lapangan:</span>
+                  <span data-i18n="lbl_ex">🏢 Contoh Nyata di Lapangan:</span>
                 </div>
-                <p class="text-[11px] leading-relaxed text-emerald-100/90">
+                <p class="text-[11px] leading-relaxed text-emerald-100/90" data-i18n-html="s3_4_ex">
                   Integrasi resmi Midtrans, Xendit, atau DOKU di website/aplikasi Anda: pembeli tengah malam jam 2 pagi tetap bisa belanja, bayar otomatis, dan produk/tiket langsung terkirim tanpa admin harus begadang.
                 </p>
               </div>
 
               <div class="flex items-center gap-2 pt-1 text-[11px] text-slate-300">
-                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium">🎯 Paling Cocok:</span>
-                <span>Semua toko online, aplikasi langganan, tiket event, donasi, bimbel & sekolah.</span>
+                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium" data-i18n="lbl_fit">🎯 Paling Cocok:</span>
+                <span data-i18n="s3_4_fit">Semua toko online, aplikasi langganan, tiket event, donasi, bimbel & sekolah.</span>
               </div>
             </div>
           </div>
 
           <!-- 3.5 Integrasi API Pihak Ketiga -->
-          <div class="service-card glass-card rounded-2xl p-4 transition-all hover:shadow-glow-amber cursor-pointer" onclick="toggleDetails(this)" data-keywords="api integrasi jne jnt sicepat rajaongkir whatsapp gateway otp google maps whatsapp bot">
+          <div class="service-card glass-card rounded-2xl p-4 transition-all hover:shadow-glow-amber cursor-pointer" onclick="toggleDetails(this)" data-keywords="api integrasi jne jnt sicepat rajaongkir whatsapp gateway otp google maps whatsapp bot third party integration">
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-start gap-3">
                 <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 flex items-center justify-center shrink-0 mt-0.5">
                   <i data-lucide="plug-zap" class="w-5 h-5"></i>
                 </div>
                 <div>
-                  <h4 class="text-sm font-bold text-white">Integrasi API Pihak Ketiga</h4>
-                  <p class="text-xs text-slate-300 mt-0.5">Hubungkan sistem Anda dengan layanan luar: Ongkir, WhatsApp Bot, Peta, dll.</p>
+                  <h4 class="text-sm font-bold text-white" data-i18n="s3_5_title">Integrasi API Pihak Ketiga</h4>
+                  <p class="text-xs text-slate-300 mt-0.5" data-i18n="s3_5_sub">Hubungkan sistem Anda dengan layanan luar: Ongkir, WhatsApp Bot, Peta, dll.</p>
                 </div>
               </div>
               <span class="rotate-icon text-slate-400 shrink-0 p-1">
@@ -1139,9 +1155,9 @@
               <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-200">
                 <div class="flex items-center gap-1.5 font-semibold text-amber-300 mb-1">
                   <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
-                  <span>💡 Apa ini?:</span>
+                  <span data-i18n="lbl_what">💡 Apa ini?:</span>
                 </div>
-                <p class="text-[11px] leading-relaxed text-amber-100/90">
+                <p class="text-[11px] leading-relaxed text-amber-100/90" data-i18n-html="s3_5_what">
                   Ibarat menyambungkan <strong>"kabel colokan canggih"</strong> antara sistem Anda dengan penyedia jasa besar di luar sana. Anda tidak perlu membuat sistem peta atau kurir sendiri — cukup sambungkan ke Google Maps, JNE/SiCepat, atau server WhatsApp resmi.
                 </p>
               </div>
@@ -1149,31 +1165,31 @@
               <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-200">
                 <div class="flex items-center gap-1.5 font-semibold text-emerald-300 mb-1">
                   <i data-lucide="sparkle" class="w-3.5 h-3.5"></i>
-                  <span>🏢 Contoh Nyata di Lapangan:</span>
+                  <span data-i18n="lbl_ex">🏢 Contoh Nyata di Lapangan:</span>
                 </div>
-                <p class="text-[11px] leading-relaxed text-emerald-100/90">
+                <p class="text-[11px] leading-relaxed text-emerald-100/90" data-i18n-html="s3_5_ex">
                   • <strong>Ongkir Ekspedisi:</strong> Muncul otomatis opsi "J&T Rp 15.000 / JNE Rp 16.000" saat pembeli ketik kecamatan tujuan.<br>
                   • <strong>WhatsApp Notif:</strong> Begitu barang dikirim, pembeli otomatis menerima pesan WhatsApp centang hijau berisi nomor resi dan link pelacakan paket.
                 </p>
               </div>
 
               <div class="flex items-center gap-2 pt-1 text-[11px] text-slate-300">
-                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium">🎯 Paling Cocok:</span>
-                <span>E-commerce, aplikasi pengiriman makanan, sistem pendaftaran sekolah, fintech.</span>
+                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium" data-i18n="lbl_fit">🎯 Paling Cocok:</span>
+                <span data-i18n="s3_5_fit">E-commerce, aplikasi pengiriman makanan, sistem pendaftaran sekolah, fintech.</span>
               </div>
             </div>
           </div>
 
           <!-- 3.6 Otomatisasi Proses Bisnis -->
-          <div class="service-card glass-card rounded-2xl p-4 transition-all hover:shadow-glow-amber cursor-pointer" onclick="toggleDetails(this)" data-keywords="otomatisasi automation robot hemat waktu invoice otomatis tagihan tanggal 1 pengingat jatuh tempo reminder wa">
+          <div class="service-card glass-card rounded-2xl p-4 transition-all hover:shadow-glow-amber cursor-pointer" onclick="toggleDetails(this)" data-keywords="otomatisasi automation robot hemat waktu invoice otomatis tagihan tanggal 1 pengingat jatuh tempo reminder wa workflow">
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-start gap-3">
                 <div class="w-10 h-10 rounded-xl bg-violet-500/15 border border-violet-500/30 text-violet-400 flex items-center justify-center shrink-0 mt-0.5">
                   <i data-lucide="bot" class="w-5 h-5"></i>
                 </div>
                 <div>
-                  <h4 class="text-sm font-bold text-white">Otomatisasi Proses Bisnis (Automation)</h4>
-                  <p class="text-xs text-slate-300 mt-0.5">Serahkan pekerjaan rutin yang membosankan ke robot sistem cerdas.</p>
+                  <h4 class="text-sm font-bold text-white" data-i18n="s3_6_title">Otomatisasi Proses Bisnis (Automation)</h4>
+                  <p class="text-xs text-slate-300 mt-0.5" data-i18n="s3_6_sub">Serahkan pekerjaan rutin yang membosankan ke robot sistem cerdas.</p>
                 </div>
               </div>
               <span class="rotate-icon text-slate-400 shrink-0 p-1">
@@ -1185,9 +1201,9 @@
               <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-200">
                 <div class="flex items-center gap-1.5 font-semibold text-amber-300 mb-1">
                   <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
-                  <span>💡 Apa ini?:</span>
+                  <span data-i18n="lbl_what">💡 Apa ini?:</span>
                 </div>
-                <p class="text-[11px] leading-relaxed text-amber-100/90">
+                <p class="text-[11px] leading-relaxed text-amber-100/90" data-i18n-html="s3_6_what">
                   Apakah admin Anda sering menghabiskan waktu berjam-jam membuat invoice PDF manual atau mengirim chat tagihan satu per satu? Dengan otomatisasi, <strong>robot sistem yang mengerjakan semuanya sesuai jadwal</strong>. Tim Anda bisa fokus mencari omzet baru!
                 </p>
               </div>
@@ -1195,30 +1211,30 @@
               <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-200">
                 <div class="flex items-center gap-1.5 font-semibold text-emerald-300 mb-1">
                   <i data-lucide="sparkle" class="w-3.5 h-3.5"></i>
-                  <span>🏢 Contoh Nyata di Lapangan:</span>
+                  <span data-i18n="lbl_ex">🏢 Contoh Nyata di Lapangan:</span>
                 </div>
-                <p class="text-[11px] leading-relaxed text-emerald-100/90">
+                <p class="text-[11px] leading-relaxed text-emerald-100/90" data-i18n-html="s3_6_ex">
                   Setiap tanggal 25, sistem otomatis menerbitkan invoice tagihan langganan internet/sewa kantor ke 200 klien, mengirim PDF via WhatsApp, dan jika H-1 belum bayar, robot otomatis mengirim pesan sopan pengingat jatuh tempo.
                 </p>
               </div>
 
               <div class="flex items-center gap-2 pt-1 text-[11px] text-slate-300">
-                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium">🎯 Paling Cocok:</span>
-                <span>Bisnis sewa properti/kos, internet provider (ISP), supplier barang berulang, kantor akuntan.</span>
+                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium" data-i18n="lbl_fit">🎯 Paling Cocok:</span>
+                <span data-i18n="s3_6_fit">Bisnis sewa properti/kos, internet provider (ISP), supplier barang berulang, kantor akuntan.</span>
               </div>
             </div>
           </div>
 
           <!-- 3.7 Maintenance & Pengembangan Sistem -->
-          <div class="service-card glass-card rounded-2xl p-4 transition-all hover:shadow-glow-amber cursor-pointer" onclick="toggleDetails(this)" data-keywords="maintenance perawatan servis software lama lemot error programmer resign update keamanan redesign rombak">
+          <div class="service-card glass-card rounded-2xl p-4 transition-all hover:shadow-glow-amber cursor-pointer" onclick="toggleDetails(this)" data-keywords="maintenance perawatan servis software lama lemot error programmer resign update keamanan redesign rombak legacy upgrade">
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-start gap-3">
                 <div class="w-10 h-10 rounded-xl bg-orange-500/15 border border-orange-500/30 text-orange-400 flex items-center justify-center shrink-0 mt-0.5">
                   <i data-lucide="wrench" class="w-5 h-5"></i>
                 </div>
                 <div>
-                  <h4 class="text-sm font-bold text-white">Pengembangan & Maintenance Sistem</h4>
-                  <p class="text-xs text-slate-300 mt-0.5">Layanan servis, perbaikan bug, dan renovasi software lama Anda.</p>
+                  <h4 class="text-sm font-bold text-white" data-i18n="s3_7_title">Pengembangan & Maintenance Sistem</h4>
+                  <p class="text-xs text-slate-300 mt-0.5" data-i18n="s3_7_sub">Layanan servis, perbaikan bug, dan renovasi software lama Anda.</p>
                 </div>
               </div>
               <span class="rotate-icon text-slate-400 shrink-0 p-1">
@@ -1230,9 +1246,9 @@
               <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-200">
                 <div class="flex items-center gap-1.5 font-semibold text-amber-300 mb-1">
                   <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
-                  <span>💡 Apa ini?:</span>
+                  <span data-i18n="lbl_what">💡 Apa ini?:</span>
                 </div>
-                <p class="text-[11px] leading-relaxed text-amber-100/90">
+                <p class="text-[11px] leading-relaxed text-amber-100/90" data-i18n-html="s3_7_what">
                   Ibarat <strong>"Servis Rutin & Renovasi Rumah"</strong>. Jika Anda sudah punya website atau aplikasi tapi: sering error/down, tampilannya jadul, loadingnya sangat lemot, programmer lamanya sudah pindah kerja, atau butuh penambahan fitur baru — kami siap mengambil alih dan memperbaikinya.
                 </p>
               </div>
@@ -1240,16 +1256,16 @@
               <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-200">
                 <div class="flex items-center gap-1.5 font-semibold text-emerald-300 mb-1">
                   <i data-lucide="sparkle" class="w-3.5 h-3.5"></i>
-                  <span>🏢 Contoh Nyata di Lapangan:</span>
+                  <span data-i18n="lbl_ex">🏢 Contoh Nyata di Lapangan:</span>
                 </div>
-                <p class="text-[11px] leading-relaxed text-emerald-100/90">
+                <p class="text-[11px] leading-relaxed text-emerald-100/90" data-i18n-html="s3_7_ex">
                   Mempercepat loading website toko online yang tadinya 8 detik menjadi 1.5 detik, mengamankan server dari serangan hacker, atau merombak tampilan sistem kasir 2017 agar bisa scan QRIS di tahun sekarang.
                 </p>
               </div>
 
               <div class="flex items-center gap-2 pt-1 text-[11px] text-slate-300">
-                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium">🎯 Paling Cocok:</span>
-                <span>Perusahaan yang software-nya sering ngadat, sistem peninggalan mantan vendor, atau butuh tim IT stand-by.</span>
+                <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium" data-i18n="lbl_fit">🎯 Paling Cocok:</span>
+                <span data-i18n="s3_7_fit">Perusahaan yang software-nya sering ngadat, sistem peninggalan mantan vendor, atau butuh tim IT stand-by.</span>
               </div>
             </div>
           </div>
@@ -1261,13 +1277,13 @@
       <section class="pt-4 pb-2">
         <div class="p-5 rounded-3xl bg-gradient-to-b from-dark-800 to-dark-750 border border-white/10 relative overflow-hidden">
           <div class="flex items-center gap-2 mb-3">
-            <span class="px-2.5 py-1 rounded-full bg-brand-500/20 text-brand-300 text-xs font-semibold">Alur Pengerjaan Mudah</span>
+            <span class="px-2.5 py-1 rounded-full bg-brand-500/20 text-brand-300 text-xs font-semibold" data-i18n="wf_badge">Alur Pengerjaan Mudah</span>
           </div>
 
-          <h3 class="text-lg font-display font-bold text-white mb-2">
+          <h3 class="text-lg font-display font-bold text-white mb-2" data-i18n="wf_title">
             Dari Konsep Mentah Sampai Siap Digunakan
           </h3>
-          <p class="text-xs text-slate-300 mb-5 leading-relaxed">
+          <p class="text-xs text-slate-300 mb-5 leading-relaxed" data-i18n="wf_desc">
             Anda tidak perlu paham bahasa pemrograman teknis. Cukup ceritakan kebutuhan bisnis Anda, kami yang rancang dan kerjakan keseluruhannya:
           </p>
 
@@ -1276,8 +1292,8 @@
             <div class="flex items-start gap-3 relative z-10">
               <div class="w-7 h-7 rounded-full bg-brand-500 text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-glow-indigo">1</div>
               <div>
-                <h4 class="text-xs font-bold text-white">Konsultasi Ide & Solusi Bisnis</h4>
-                <p class="text-[11px] text-slate-300 mt-0.5">Kami mendengarkan target Anda, menghitung kebutuhan fitur, dan memberi saran solusi yang paling hemat budget dan efektif.</p>
+                <h4 class="text-xs font-bold text-white" data-i18n="wf_s1_t">Konsultasi Ide & Solusi Bisnis</h4>
+                <p class="text-[11px] text-slate-300 mt-0.5" data-i18n="wf_s1_d">Kami mendengarkan target Anda, menghitung kebutuhan fitur, dan memberi saran solusi yang paling hemat budget dan efektif.</p>
               </div>
             </div>
 
@@ -1285,8 +1301,8 @@
             <div class="flex items-start gap-3 relative z-10">
               <div class="w-7 h-7 rounded-full bg-indigo-500 text-white font-bold text-xs flex items-center justify-center shrink-0">2</div>
               <div>
-                <h4 class="text-xs font-bold text-white">Desain Tampilan UI/UX Interaktif</h4>
-                <p class="text-[11px] text-slate-300 mt-0.5">Dibuatkan visual prototipe cantik di layar HP/komputer yang bisa Anda klik dan coba sebelum masuk tahap koding.</p>
+                <h4 class="text-xs font-bold text-white" data-i18n="wf_s2_t">Desain Tampilan UI/UX Interaktif</h4>
+                <p class="text-[11px] text-slate-300 mt-0.5" data-i18n="wf_s2_d">Dibuatkan visual prototipe cantik di layar HP/komputer yang bisa Anda klik dan coba sebelum masuk tahap koding.</p>
               </div>
             </div>
 
@@ -1294,8 +1310,8 @@
             <div class="flex items-start gap-3 relative z-10">
               <div class="w-7 h-7 rounded-full bg-emerald-500 text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-glow-emerald">3</div>
               <div>
-                <h4 class="text-xs font-bold text-white">Development & Uji Bebas Bug</h4>
-                <p class="text-[11px] text-slate-300 mt-0.5">Pembuatan sistem dengan koding bersih, cepat, aman, dan melewati pengetesan menyeluruh agar stabil digunakan.</p>
+                <h4 class="text-xs font-bold text-white" data-i18n="wf_s3_t">Development & Uji Bebas Bug</h4>
+                <p class="text-[11px] text-slate-300 mt-0.5" data-i18n="wf_s3_d">Pembuatan sistem dengan koding bersih, cepat, aman, dan melewati pengetesan menyeluruh agar stabil digunakan.</p>
               </div>
             </div>
 
@@ -1303,8 +1319,8 @@
             <div class="flex items-start gap-3 relative z-10">
               <div class="w-7 h-7 rounded-full bg-amber-500 text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-glow-amber">4</div>
               <div>
-                <h4 class="text-xs font-bold text-white">Serah Terima, Training & Garansi</h4>
-                <p class="text-[11px] text-slate-300 mt-0.5">Peluncuran ke publik, diajari sampai staf Anda mahir mengoperasikan, plus garansi pendampingan berkala.</p>
+                <h4 class="text-xs font-bold text-white" data-i18n="wf_s4_t">Serah Terima, Training & Garansi</h4>
+                <p class="text-[11px] text-slate-300 mt-0.5" data-i18n="wf_s4_d">Peluncuran ke publik, diajari sampai staf Anda mahir mengoperasikan, plus garansi pendampingan berkala.</p>
               </div>
             </div>
           </div>
@@ -1317,13 +1333,13 @@
         <div class="inline-flex p-3 rounded-2xl bg-brand-500/15 text-brand-400 mb-3">
           <i data-lucide="folder-git-2" class="w-6 h-6"></i>
         </div>
-        <h3 class="text-base font-bold text-white">Ingin Melihat Contoh Portofolio Kami?</h3>
-        <p class="text-xs text-slate-300 mt-1.5 mb-4 max-w-xs mx-auto leading-relaxed">
+        <h3 class="text-base font-bold text-white" data-i18n="port_title">Ingin Melihat Contoh Portofolio Kami?</h3>
+        <p class="text-xs text-slate-300 mt-1.5 mb-4 max-w-xs mx-auto leading-relaxed" data-i18n="port_desc">
           Kami siap mengirimkan katalog studi kasus dan contoh website & aplikasi nyata yang pernah kami selesaikan.
         </p>
         <button onclick="requestPortfolio()" class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-600 text-white text-xs font-bold hover:opacity-95 active:scale-98 transition shadow-glow-indigo flex items-center justify-center gap-2">
           <i data-lucide="file-text" class="w-4 h-4"></i>
-          <span>Minta Contoh Portofolio & Demo</span>
+          <span data-i18n="port_btn">Minta Contoh Portofolio & Demo</span>
         </button>
       </section>
 
@@ -1331,35 +1347,35 @@
       <section class="pt-2 pb-6 space-y-3">
         <div class="flex items-center gap-2 mb-2">
           <i data-lucide="help-circle" class="w-4 h-4 text-brand-400"></i>
-          <h3 class="text-sm font-bold text-white">Pertanyaan Sering Ditanyakan (FAQ)</h3>
+          <h3 class="text-sm font-bold text-white" data-i18n="faq_title">Pertanyaan Sering Ditanyakan (FAQ)</h3>
         </div>
 
         <div class="glass-card rounded-2xl p-3.5 cursor-pointer" onclick="toggleDetails(this)">
           <div class="flex items-center justify-between text-xs font-bold text-white">
-            <span>Saya belum punya konsep matang, apakah bisa dibantu?</span>
+            <span data-i18n="faq1_q">Saya belum punya konsep matang, apakah bisa dibantu?</span>
             <span class="rotate-icon text-slate-400"><i data-lucide="chevron-down" class="w-4 h-4"></i></span>
           </div>
-          <div class="details-content mt-2 text-[11px] text-slate-300 leading-relaxed">
+          <div class="details-content mt-2 text-[11px] text-slate-300 leading-relaxed" data-i18n="faq1_a">
             Sangat bisa! Anda cukup ceritakan masalah bisnis Anda (misal: "saya kewalahan catat pesanan manual"), tim kami yang akan menyusunkan solusi sistem yang paling tepat dan efisien.
           </div>
         </div>
 
         <div class="glass-card rounded-2xl p-3.5 cursor-pointer" onclick="toggleDetails(this)">
           <div class="flex items-center justify-between text-xs font-bold text-white">
-            <span>Berapa lama waktu pengerjaannya?</span>
+            <span data-i18n="faq2_q">Berapa lama waktu pengerjaannya?</span>
             <span class="rotate-icon text-slate-400"><i data-lucide="chevron-down" class="w-4 h-4"></i></span>
           </div>
-          <div class="details-content mt-2 text-[11px] text-slate-300 leading-relaxed">
+          <div class="details-content mt-2 text-[11px] text-slate-300 leading-relaxed" data-i18n="faq2_a">
             Untuk Company Profile atau Landing Page umumnya minimal 15 hari kerja. Website Toko Online/Reservasi minimal 6 minggu. Sedangkan Aplikasi Mobile atau Sistem ERP custom berkisar minimal 12 minggu tergantung kompleksitas fitur.
           </div>
         </div>
 
         <div class="glass-card rounded-2xl p-3.5 cursor-pointer" onclick="toggleDetails(this)">
           <div class="flex items-center justify-between text-xs font-bold text-white">
-            <span>Setelah jadi, apakah kami diajari cara pakainya?</span>
+            <span data-i18n="faq3_q">Setelah jadi, apakah kami diajari cara pakainya?</span>
             <span class="rotate-icon text-slate-400"><i data-lucide="chevron-down" class="w-4 h-4"></i></span>
           </div>
-          <div class="details-content mt-2 text-[11px] text-slate-300 leading-relaxed">
+          <div class="details-content mt-2 text-[11px] text-slate-300 leading-relaxed" data-i18n="faq3_a">
             Tentu saja! Kami memberikan sesi training video call, serta garansi pendampingan jika staf Anda mengalami kendala saat input data.
           </div>
         </div>
@@ -1367,8 +1383,8 @@
 
       <!-- Footer Note -->
       <footer class="text-center text-[11px] text-slate-500 pb-4">
-        <p>Solusi Digital Profesional & Terpercaya</p>
-        <p class="mt-0.5">Siap membantu bisnis Anda berkembang lebih pesat melalui teknologi.</p>
+        <p data-i18n="footer_1">Solusi Digital Profesional & Terpercaya</p>
+        <p class="mt-0.5" data-i18n="footer_2">Siap membantu bisnis Anda berkembang lebih pesat melalui teknologi.</p>
         <p class="mt-1.5 text-slate-400">WhatsApp: <a href="https://wa.me/6285780137039" target="_blank" class="text-emerald-400 hover:underline font-semibold">+62 857-8013-7039</a></p>
       </footer>
 
@@ -1380,11 +1396,11 @@
         <!-- Quick Call/Chat WhatsApp Button -->
         <a id="waDirectBtn" href="https://wa.me/6285780137039?text=Halo%20tim%20pengembang,%20saya%20tertarik%20konsultasi%20pembuatan%20website%20/%20aplikasi%20untuk%20bisnis%20saya" target="_blank" class="flex-1 py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-glow-emerald active:scale-98 transition">
           <i data-lucide="message-circle" class="w-4 h-4"></i>
-          <span>Hubungi Kami via WhatsApp</span>
+          <span data-i18n="cta_wa">Hubungi Kami via WhatsApp</span>
         </a>
 
         <!-- Quick Consultation Estimator Button -->
-        <button onclick="openConsultationModal()" class="w-12 h-12 rounded-2xl bg-dark-700 hover:bg-dark-600 border border-white/10 text-brand-300 flex items-center justify-center shrink-0 active:scale-95 transition" title="Formulir Diskusi Proyek">
+        <button onclick="openConsultationModal()" data-i18n-title="cta_form_title" class="w-12 h-12 rounded-2xl bg-dark-700 hover:bg-dark-600 border border-white/10 text-brand-300 flex items-center justify-center shrink-0 active:scale-95 transition" title="Formulir Diskusi Proyek">
           <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
         </button>
       </div>
@@ -1403,8 +1419,8 @@
             <i data-lucide="sparkles" class="w-4 h-4"></i>
           </div>
           <div>
-            <h3 class="text-sm font-bold text-white">Konsultasi Rencana Proyek</h3>
-            <p class="text-[11px] text-slate-400">Gratis diskusi & estimasi solusi terbaik</p>
+            <h3 class="text-sm font-bold text-white" data-i18n="modal_title">Konsultasi Rencana Proyek</h3>
+            <p class="text-[11px] text-slate-400" data-i18n="modal_sub">Gratis diskusi & estimasi solusi terbaik</p>
           </div>
         </div>
         <button onclick="closeConsultationModal()" class="w-7 h-7 rounded-full bg-white/5 text-slate-400 hover:text-white flex items-center justify-center">
@@ -1414,32 +1430,32 @@
 
       <form id="projectForm" onsubmit="handleConsultationSubmit(event)" class="space-y-3.5 text-xs">
         <div>
-          <label class="block text-slate-300 font-semibold mb-1">Nama / Nama Perusahaan</label>
-          <input type="text" id="clientName" required placeholder="Contoh: Budi (PT Maju Jaya)" class="w-full bg-dark-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-brand-500">
+          <label class="block text-slate-300 font-semibold mb-1" data-i18n="modal_lbl_name">Nama / Nama Perusahaan</label>
+          <input type="text" id="clientName" required data-i18n-placeholder="modal_ph_name" placeholder="Contoh: Budi (PT Maju Jaya)" class="w-full bg-dark-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-brand-500">
         </div>
 
         <div>
-          <label class="block text-slate-300 font-semibold mb-1">Kategori Kebutuhan</label>
+          <label class="block text-slate-300 font-semibold mb-1" data-i18n="modal_lbl_cat">Kategori Kebutuhan</label>
           <select id="projectCategory" class="w-full bg-dark-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-brand-500">
-            <option value="Website (Company Profile / Toko Online / Custom)">🌐 Pembuatan Website</option>
-            <option value="Aplikasi Mobile (Android / iOS)">📱 Aplikasi Mobile Smartphone</option>
-            <option value="Sistem Manajemen / Dashboard / Integrasi">⚙️ Sistem Manajemen & Integrasi</option>
-            <option value="Maintenance / Perbaikan Sistem Lama">🔧 Perbaikan Sistem Lama</option>
-            <option value="Konsultasi Konsep Awal">💡 Masih Diskusi Konsep Awal</option>
+            <option value="Website (Company Profile / Toko Online / Custom)" data-i18n="modal_opt_1">🌐 Pembuatan Website</option>
+            <option value="Aplikasi Mobile (Android / iOS)" data-i18n="modal_opt_2">📱 Aplikasi Mobile Smartphone</option>
+            <option value="Sistem Manajemen / Dashboard / Integrasi" data-i18n="modal_opt_3">⚙️ Sistem Manajemen & Integrasi</option>
+            <option value="Maintenance / Perbaikan Sistem Lama" data-i18n="modal_opt_4">🔧 Perbaikan Sistem Lama</option>
+            <option value="Konsultasi Konsep Awal" data-i18n="modal_opt_5">💡 Masih Diskusi Konsep Awal</option>
           </select>
         </div>
 
         <div>
-          <label class="block text-slate-300 font-semibold mb-1">Ceritakan Singkat Rencana Anda</label>
-          <textarea id="projectNotes" rows="3" placeholder="Contoh: Saya ingin buat website reservasi booking klinik gigi dengan pembayaran QRIS..." class="w-full bg-dark-900 border border-white/10 rounded-xl px-3.5 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 resize-none"></textarea>
+          <label class="block text-slate-300 font-semibold mb-1" data-i18n="modal_lbl_notes">Ceritakan Singkat Rencana Anda</label>
+          <textarea id="projectNotes" rows="3" data-i18n-placeholder="modal_ph_notes" placeholder="Contoh: Saya ingin buat website reservasi booking klinik gigi dengan pembayaran QRIS..." class="w-full bg-dark-900 border border-white/10 rounded-xl px-3.5 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 resize-none"></textarea>
         </div>
 
         <div class="pt-2">
           <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-glow-emerald active:scale-98 transition">
             <i data-lucide="send" class="w-4 h-4"></i>
-            <span>Kirim & Diskusikan di WhatsApp Sekarang</span>
+            <span data-i18n="modal_submit">Kirim & Diskusikan di WhatsApp Sekarang</span>
           </button>
-          <p class="text-[10px] text-slate-400 text-center mt-2">Pesan akan otomatis dirapikan dan dibuka di aplikasi WhatsApp Anda.</p>
+          <p class="text-[10px] text-slate-400 text-center mt-2" data-i18n="modal_note">Pesan akan otomatis dirapikan dan dibuka di aplikasi WhatsApp Anda.</p>
         </div>
       </form>
 
@@ -1451,6 +1467,291 @@
   <script>
     // Initialize Lucide Icons
     lucide.createIcons();
+
+    // ================= BILINGUAL (ID / EN) SUPPORT =================
+    let currentLang = 'id';
+    const originalIdText = {
+      text: {},
+      html: {},
+      placeholder: {},
+      title: {}
+    };
+
+    const enTranslations = {
+      text: {
+        toolbar_view: 'Screen View:',
+        toolbar_mockup: 'Mobile View (Mockup)',
+        toolbar_desktop: 'Full Width (Desktop)',
+        header_consult: 'Consult',
+        hero_greeting: 'Hello, how are you? Nice to meet you!',
+        badge_1: 'Tailored to Your Needs',
+        badge_2: 'Idea to Ready-to-Use',
+        badge_3_title: 'Guaranteed',
+        badge_3: 'Full Maintenance & Support',
+        search_found: 'Found',
+        search_matching: 'matching services',
+        search_reset: 'Reset',
+        cat_all: 'All Services',
+        cat_website: 'Website',
+        cat_mobile: 'Mobile Apps',
+        cat_system: 'Systems & Integration',
+        sec1_title: 'Website Development',
+        sec1_sub: 'Modern, fast, and mobile-responsive web solutions',
+        sec1_count: '7 Services',
+        sec2_title: 'Mobile Apps (Android & iOS)',
+        sec2_sub: 'High-performance native & cross-platform apps in your hand',
+        sec2_count: '6 Services',
+        sec3_title: 'Business Systems & Integration',
+        sec3_sub: 'Workflow automation so your business runs effortlessly',
+        sec3_count: '7 Services',
+        lbl_what: '💡 What is this?:',
+        lbl_ex: '🏢 Real-World Examples:',
+        lbl_fit: '🎯 Best For:',
+
+        // Section 1
+        s1_1_title: 'Company Profile Website',
+        s1_1_sub: 'Official digital presence to build business & corporate credibility.',
+        s1_1_fit: 'Corporations, Factories, Consulting Firms, Schools, Foundations & growing SMEs.',
+        s1_2_title: 'Online Store / E-Commerce Website',
+        s1_2_sub: 'Your own independent store without third-party marketplace commission fees.',
+        s1_2_fit: 'Fashion brands, food & beverage producers, wholesalers, electronics & beauty stores.',
+        s1_3_title: 'Marketplace Website (Multi-Vendor)',
+        s1_3_sub: 'A platform connecting multiple sellers and buyers in one ecosystem.',
+        s1_3_fit: 'Innovative startups, cooperatives, business associations, industry communities, or enterprises.',
+        s1_4_title: 'Booking & Reservation Website',
+        s1_4_sub: 'Automated schedule booking without endless availability chats.',
+        s1_4_fit: 'Health clinics, beauty salons, hotels/homestays, studio rentals & sports arenas.',
+        s1_5_title: 'News & Media Portal Website',
+        s1_5_sub: 'Ultra-fast online media ready for millions of readers & ad monetization.',
+        s1_5_fit: 'Media companies, community publishers, government PR, and niche hobby portals.',
+        s1_6_title: 'Web Application & SaaS',
+        s1_6_sub: 'Powerful browser-based business software with zero computer installation.',
+        s1_6_fit: 'Tech startup founders, software vendors, or companies digitizing internal operations.',
+        s1_7_title: 'Custom Information Systems & Web',
+        s1_7_sub: 'Built 100% from scratch to match your unique business rules & workflow.',
+        s1_7_fit: 'Educational foundations, universities, hospitals, and businesses with complex incentive formulas.',
+
+        // Section 2
+        s2_1_title: 'Android Application',
+        s2_1_sub: 'Reach the largest smartphone market share (+85% of users in Indonesia).',
+        s2_1_fit: 'Mass-market businesses, field operations, retail, logistics & couriers.',
+        s2_2_title: 'iOS Application (iPhone & iPad)',
+        s2_2_sub: 'Target the premium segment with top-tier visuals & security standards.',
+        s2_2_fit: 'Premium brands, aesthetic clinics, exclusive gyms, fintech & lifestyle products.',
+        s2_3_title: 'Android & iOS Apps (Both Platforms)',
+        s2_3_badge: 'Most Popular',
+        s2_3_sub: 'Build once, launch simultaneously on Google Play Store & Apple App Store.',
+        s2_3_fit: 'Most businesses & startups seeking budget efficiency with maximum reach on both platforms.',
+        s2_4_title: 'Membership & Subscription App',
+        s2_4_sub: 'Keep customers coming back with points, rewards & loyalty tiers.',
+        s2_4_fit: 'Cafes, restaurants, gyms, beauty clinics, barbershops, paid communities & online courses.',
+        s2_5_title: 'Mobile Sales & Marketplace App',
+        s2_5_sub: 'Keep your store in your customers’ pockets with effortless 1-tap ordering.',
+        s2_5_fit: 'FMCG distributors, fashion brand owners, and wholesalers with large reseller networks.',
+        s2_6_title: 'Smart Features: Payment, GPS & Notifications',
+        s2_6_sub: 'Gojek/Grab-grade app capabilities for seamless user interaction.',
+        s2_6_fit: 'On-demand technicians, logistics fleets, local delivery & office attendance management.',
+
+        // Section 3
+        s3_1_title: 'Company Management System',
+        s3_1_sub: 'Paperless internal operations control center without scattered chats.',
+        s3_1_fit: 'Companies with 10+ staff, contractors, regional branch offices, and factories.',
+        s3_2_title: 'Admin Dashboard & Analytics',
+        s3_2_sub: 'Business speedometer for owners to monitor live performance at a glance.',
+        s3_2_fit: 'Business owners, directors, and operations managers needing fast data-driven decisions.',
+        s3_3_title: 'Integrated ERP & CRM System',
+        s3_3_sub: 'Unify inventory, accounting, and customer relationships under one roof.',
+        s3_3_fit: 'Factories, wholesale distributors, property agencies, multi-branch retail & clinic chains.',
+        s3_4_title: 'Automated Payment Gateway Integration',
+        s3_4_sub: 'Accept QRIS, Virtual Accounts & Credit Cards with zero manual checking.',
+        s3_4_fit: 'All online stores, subscription apps, event ticketing, donations, courses & schools.',
+        s3_5_title: 'Third-Party API Integration',
+        s3_5_sub: 'Connect your system with external services: Shipping, WhatsApp Bot, Maps, etc.',
+        s3_5_fit: 'E-commerce, food delivery apps, school registration systems, and fintech.',
+        s3_6_title: 'Business Process Automation',
+        s3_6_sub: 'Hand over repetitive, boring tasks to smart automated system bots.',
+        s3_6_fit: 'Property/boarding rentals, ISPs, recurring suppliers, and accounting firms.',
+        s3_7_title: 'System Development & Maintenance',
+        s3_7_sub: 'Repair, bug-fixing, and modernization services for your existing software.',
+        s3_7_fit: 'Companies with buggy software, legacy vendor systems, or needing a standby IT team.',
+
+        // Section 4: Workflow, Portfolio, FAQ, Footer, Modal
+        wf_badge: 'Simple Workflow',
+        wf_title: 'From Raw Concept to Ready-to-Use',
+        wf_desc: 'You do not need to understand technical programming. Just share your business needs, and we will design and build the entire solution:',
+        wf_s1_t: 'Idea & Business Solution Consultation',
+        wf_s1_d: 'We listen to your goals, map out feature requirements, and recommend the most cost-effective solution.',
+        wf_s2_t: 'Interactive UI/UX Design',
+        wf_s2_d: 'We create a sleek visual prototype on mobile/desktop screens that you can click and test before coding begins.',
+        wf_s3_t: 'Development & Bug-Free Testing',
+        wf_s3_d: 'Building the system with clean, fast, secure code, followed by thorough testing to ensure stability.',
+        wf_s4_t: 'Handover, Training & Warranty',
+        wf_s4_d: 'Public launch, hands-on training until your staff masters the system, plus ongoing support warranty.',
+        port_title: 'Want to See Our Portfolio?',
+        port_desc: 'We are ready to send you our case study catalog and real website & app examples we have delivered.',
+        port_btn: 'Request Portfolio & Demo Examples',
+        faq_title: 'Frequently Asked Questions (FAQ)',
+        faq1_q: "I don't have a finalized concept yet—can you still help?",
+        faq1_a: 'Absolutely! Just tell us your business pain points (e.g., "I am overwhelmed recording orders manually"), and our team will craft the most effective system solution for you.',
+        faq2_q: 'How long does development take?',
+        faq2_a: 'For a Company Profile or Landing Page, generally a minimum of 15 working days. Online Store / Reservation Websites take at least 6 weeks. Mobile Apps or custom ERP Systems start from a minimum of 12 weeks depending on feature complexity.',
+        faq3_q: 'Once completed, will we be taught how to use it?',
+        faq3_a: 'Of course! We provide video call training sessions as well as a support warranty if your staff encounters any issues during data entry.',
+        footer_1: 'Professional & Trusted Digital Solutions',
+        footer_2: 'Ready to help your business grow faster through technology.',
+        cta_wa: 'Contact Us via WhatsApp',
+        modal_title: 'Project Plan Consultation',
+        modal_sub: 'Free discussion & best solution estimate',
+        modal_lbl_name: 'Your Name / Company Name',
+        modal_lbl_cat: 'Project Category',
+        modal_opt_1: '🌐 Website Development',
+        modal_opt_2: '📱 Mobile Application',
+        modal_opt_3: '⚙️ Management System & Integration',
+        modal_opt_4: '🔧 Legacy System Maintenance / Upgrade',
+        modal_opt_5: '💡 Initial Concept Discussion',
+        modal_lbl_notes: 'Briefly Describe Your Plan',
+        modal_submit: 'Send & Discuss on WhatsApp Now',
+        modal_note: 'Your message will be neatly formatted and opened in your WhatsApp app.'
+      },
+      html: {
+        hero_title: 'Build Your Dream <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 via-indigo-300 to-emerald-400">Website, Mobile App & Business System</span>.',
+        hero_desc: 'We are your technology partner helping businesses, SMEs, and enterprises launch high-quality digital products — <strong class="text-white font-medium">neatly crafted, easy for anyone to use, and ready to grow your revenue.</strong>',
+        s1_1_what: 'Think of it as your <strong>"Official Digital Company Brochure"</strong> open 24/7. Prospective partners, B2B clients, or investors can immediately view your profile, credentials, portfolio, and official contacts—making your business look credible and trustworthy.',
+        s1_1_ex: 'A contractor/architect firm website showcasing completed building projects, a law/tax consulting firm website, or a manufacturing factory profile for export clients.',
+        s1_2_what: 'Your very own private store! Customers can pick colors/sizes, add to cart, get automatic shipping rates to their doorstep, and pay via QRIS/Bank Transfer. <strong>100% of revenue goes straight to your account without 7–10% marketplace fees</strong>.',
+        s1_2_ex: 'Fashion brand websites like Erigo or Buttonscarves, or herbal/cosmetic stores where buyers check out independently without messaging WhatsApp admins one by one.',
+        s1_3_what: 'Like building your own <strong>"Digital Mall"</strong>. Anyone can register as a seller (open a shop in your mall), buyers transact safely, and <strong>you as the mall owner earn booth rental fees or commission from every transaction</strong>.',
+        s1_3_ex: 'Niche Shopee/Tokopedia-style platforms, such as: a local farmers’ produce marketplace, a city-wide handyman service marketplace, or a regional SME marketplace.',
+        s1_4_what: 'Customers no longer need to text admins: <em>"Hi, is Saturday at 2 PM still available?"</em>. They view an interactive calendar, pick an open slot, pay a deposit, and receive their booking ticket automatically via email/WhatsApp.',
+        s1_4_ex: 'Hotel/villa room reservations, dental & beauty clinic queues, futsal/padel/badminton court rentals, barbershop appointments, or photo studio bookings.',
+        s1_5_what: 'A modern digital newspaper website where journalists submit articles, editors approve, and news goes live instantly. Lightweight on mobile even on slow connections, with built-in ad banner slots and Google AdSense support.',
+        s1_5_ex: 'Portals like Detik.com or Kompas.com, regional city/district daily news portals, automotive niche media, or digital lifestyle & parenting magazines.',
+        s1_6_what: 'Not a static website just for reading, but <strong>working business software running on the internet</strong>. Staff or customers simply open Chrome on a laptop/phone, log in, and get to work. Usually offered with a subscription model (e.g., monthly plan).',
+        s1_6_ex: 'Web POS cashier apps (like Moka / Majoo), online employee attendance software, automated invoicing apps for SMEs, or online certification exam platforms.',
+        s1_7_what: 'If you have searched off-the-shelf software and <em>"nothing fits how our office works"</em>, this is the answer! We build a system from scratch where every button, form, and calculation matches your exact business workflow.',
+        s1_7_ex: 'Integrated school admission (PPDB) portals, multi-tier property agent commission systems, or charity aid distribution tracking systems.',
+        s2_1_what: 'Official apps published on Google Play Store for Samsung, Xiaomi, Oppo, Vivo, and other Android users. Ideal for reaching the widest audience across all demographics.',
+        s2_1_ex: 'Selfie attendance apps for field sales teams, mobile order entry apps for logistics drivers, or regional distributor catalog apps.',
+        s2_2_what: 'Dedicated apps on the Apple App Store for iPhone & iPad users. iPhone users are known for higher purchasing power, giving your brand an exclusive and prestigious image.',
+        s2_2_ex: 'Luxury aesthetic clinic membership apps, property/gold investment apps, or executive/board-level dashboard apps.',
+        s2_3_what: 'Previously, building for Android and iPhone meant paying twice for two separate teams. With modern cross-platform tech (Flutter / React Native), <strong>you save up to 40–50% in costs</strong>—build once and launch smoothly on both platforms!',
+        s2_3_ex: 'Apps like MyTelkomsel, Instagram, or Tokopedia whose look and feel are consistent and equally smooth on both Samsung and iPhone.',
+        s2_4_what: 'Replaces physical plastic member cards that easily get lost. Right on your customer’s phone, it tracks reward points per purchase, sends birthday discount vouchers, manages tiers (Silver, Gold, Platinum), or automates monthly subscription billing.',
+        s2_4_ex: 'Starbucks Rewards / Kopi Kenangan apps (collect points for free coffee), gym membership apps (scan barcode at the gate), or subscription tutoring video apps.',
+        s2_5_what: 'Customers or resellers no longer need to open a browser. They just tap your app icon on their phone screen, browse the latest catalog, get flash sale alerts, and reorder in seconds.',
+        s2_5_ex: 'Mobile shopping apps like Sayurbox or Zalora, or B2B apps where retail shops order stock directly from wholesale distributors without waiting for a sales rep.',
+        s2_6_what: 'Smart features that make your app feel "alive":<br>• <strong>GPS & Maps:</strong> Track delivery/courier locations live or enforce office radius attendance.<br>• <strong>Push Notifications:</strong> Promo alerts pop up and chime on users’ phones like WhatsApp messages.<br>• <strong>Instant Payments:</strong> Pay with QRIS, OVO, GoPay directly inside the app.',
+        s2_6_ex: 'On-call AC repair apps (track technician arrival on GPS map), school catering delivery apps, or employee attendance that only works within 50 meters of the office.',
+        s3_1_what: 'Move all internal office paperwork into one neat system: employee leave requests, fuel reimbursements, petty cash claims, and company asset borrowing. Managers just open their phone and tap <strong>"Approve"</strong> in 3 seconds.',
+        s3_1_ex: 'Field staff request a Rp 5M project material advance. Submitted via app, approved in tiers by managers and finance digitally with a tamper-proof audit trail.',
+        s3_2_what: 'Like a <strong>"Car Speedometer & Navigation Screen"</strong>. As a business owner, you no longer have to squint at hundreds of Excel rows. Open the dashboard and instantly see colorful charts: today’s revenue, top-performing branches, low-stock items, and top sales reps.',
+        s3_2_ex: 'An owner of 5 restaurant branches checks on their phone which branch is busiest this evening, best-selling menu items, and month-over-month revenue comparison in real time.',
+        s3_3_what: '• <strong>ERP (Internal & Warehouse):</strong> The moment a cashier sells 1 item, warehouse stock deducts automatically, raw material POs are logged, and profit & loss accounting updates with zero manual re-entry.<br>• <strong>CRM (Customers & Sales):</strong> Tracks leads, call/WhatsApp history, deal stages, and follow-up reminders so sales teams never drop a prospect.',
+        s3_3_ex: 'A 3-branch building material wholesaler: Branch A sells 50 bags of cement, and the system automatically alerts that central warehouse stock is low and needs a factory PO.',
+        s3_4_what: 'Leave behind the old days of checking bank statements one by one and verifying fake transfer screenshots! Customers scan <strong>QRIS</strong> or pay via <strong>Virtual Account</strong>, and within 2 seconds the system detects the payment and marks the order <strong>"Paid"</strong>.',
+        s3_4_ex: 'Official Midtrans, Xendit, or DOKU integration: buyers shopping at 2 AM can pay automatically and receive digital products/tickets instantly without an admin staying awake.',
+        s3_5_what: 'Like plugging a <strong>"smart power cord"</strong> between your system and major external providers. You don’t need to build maps or courier networks yourself—just connect to Google Maps, JNE/SiCepat, or official WhatsApp servers.',
+        s3_5_ex: '• <strong>Shipping Rates:</strong> Automatically displays "J&T Rp 15,000 / JNE Rp 16,000" when buyers enter their district.<br>• <strong>WhatsApp Alerts:</strong> Once shipped, buyers automatically receive a verified WhatsApp message with tracking number and link.',
+        s3_6_what: 'Do your admins spend hours creating PDF invoices manually or sending billing reminders one by one? With automation, <strong>system bots handle everything on schedule</strong> so your team can focus on growing sales!',
+        s3_6_ex: 'Every 25th of the month, the system automatically generates PDF invoices for 200 internet/office rental clients, sends them via WhatsApp, and sends polite due-date reminders on D-1.',
+        s3_7_what: 'Like <strong>"Routine Servicing & Home Renovation"</strong>. If you already have a website or app that: crashes often, looks outdated, loads slowly, lost its original developer, or needs new features — we are ready to take over and fix it.',
+        s3_7_ex: 'Speeding up an online store load time from 8 seconds to 1.5 seconds, hardening servers against hackers, or upgrading a 2017 POS system to support modern QRIS payments.'
+      },
+      placeholder: {
+        serviceSearch: 'Search solutions (e.g., online store, POS, clinic, booking, qris)...',
+        clientName: 'Example: John Doe (Acme Corp)',
+        projectNotes: 'Example: I want to build a dental clinic booking website with QRIS payments...'
+      },
+      title: {
+        cta_form_title: 'Project Discussion Form'
+      }
+    };
+
+    function captureOriginalIndonesian() {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        originalIdText.text[key] = el.innerText;
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.getAttribute('data-i18n-html');
+        originalIdText.html[key] = el.innerHTML;
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        originalIdText.placeholder[key] = el.getAttribute('placeholder');
+      });
+      document.querySelectorAll('[data-i18n-title]').forEach(el => {
+        const key = el.getAttribute('data-i18n-title');
+        originalIdText.title[key] = el.getAttribute('title');
+      });
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('sagarapro_lang', lang);
+      document.documentElement.lang = lang;
+
+      // Update Page Title
+      document.title = lang === 'en'
+        ? 'Sagarapro - Website, Mobile App & Business System Development'
+        : 'Sagarapro - Solusi Pengembangan Website, Aplikasi & Sistem Bisnis';
+
+      // Update Floating Toggle UI
+      const langFlag = document.getElementById('langFlag');
+      const langLabelId = document.getElementById('langLabelId');
+      const langLabelEn = document.getElementById('langLabelEn');
+      const langBtn = document.getElementById('langToggleBtn');
+
+      if (lang === 'en') {
+        langFlag.textContent = '🇬🇧';
+        langLabelEn.className = 'font-bold text-white';
+        langLabelId.className = 'font-medium text-slate-400';
+        langBtn.title = 'Switch to Indonesian (Bahasa Indonesia)';
+      } else {
+        langFlag.textContent = '🇮🇩';
+        langLabelId.className = 'font-bold text-white';
+        langLabelEn.className = 'font-medium text-slate-400';
+        langBtn.title = 'Ubah ke Bahasa Inggris (English)';
+      }
+
+      // Apply translations
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        const val = lang === 'en' ? enTranslations.text[key] : originalIdText.text[key];
+        if (val !== undefined) el.innerText = val;
+      });
+
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.getAttribute('data-i18n-html');
+        const val = lang === 'en' ? enTranslations.html[key] : originalIdText.html[key];
+        if (val !== undefined) el.innerHTML = val;
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        const val = lang === 'en' ? enTranslations.placeholder[key] : originalIdText.placeholder[key];
+        if (val !== undefined) el.setAttribute('placeholder', val);
+      });
+
+      document.querySelectorAll('[data-i18n-title]').forEach(el => {
+        const key = el.getAttribute('data-i18n-title');
+        const val = lang === 'en' ? enTranslations.title[key] : originalIdText.title[key];
+        if (val !== undefined) el.setAttribute('title', val);
+      });
+
+      // Update direct WhatsApp CTA link text
+      const waDirectBtn = document.getElementById('waDirectBtn');
+      if (waDirectBtn) {
+        const waText = lang === 'en'
+          ? 'Hello development team, I am interested in consulting on building a website / app for my business'
+          : 'Halo tim pengembang, saya tertarik konsultasi pembuatan website / aplikasi untuk bisnis saya';
+        waDirectBtn.href = `https://wa.me/6285780137039?text=${encodeURIComponent(waText)}`;
+      }
+    }
+
+    function toggleLanguage() {
+      setLanguage(currentLang === 'id' ? 'en' : 'id');
+    }
 
     // Toggle Detail Accordion
     function toggleDetails(cardElement) {
@@ -1591,10 +1892,13 @@
     function handleConsultationSubmit(event) {
       event.preventDefault();
       const name = document.getElementById('clientName').value;
-      const category = document.getElementById('projectCategory').value;
+      const categorySelect = document.getElementById('projectCategory');
+      const category = categorySelect.options[categorySelect.selectedIndex].text;
       const notes = document.getElementById('projectNotes').value;
 
-      const message = `Halo tim pengembang! 👋\n\nPerkenalkan saya *${name}*.\nSaya ingin mendiskusikan rencana proyek:\n• *Kategori*: ${category}\n• *Kebutuhan Singkat*: ${notes || '-'}\n\nMohon info estimasi dan contoh portofolio terkait. Terima kasih!`;
+      const message = currentLang === 'en'
+        ? `Hello development team! 👋\n\nMy name is *${name}*.\nI would like to discuss a project plan:\n• *Category*: ${category}\n• *Brief Requirements*: ${notes || '-'}\n\nPlease share an estimate and relevant portfolio examples. Thank you!`
+        : `Halo tim pengembang! 👋\n\nPerkenalkan saya *${name}*.\nSaya ingin mendiskusikan rencana proyek:\n• *Kategori*: ${category}\n• *Kebutuhan Singkat*: ${notes || '-'}\n\nMohon info estimasi dan contoh portofolio terkait. Terima kasih!`;
 
       const waUrl = `https://wa.me/6285780137039?text=${encodeURIComponent(message)}`;
       window.open(waUrl, '_blank');
@@ -1602,7 +1906,9 @@
     }
 
     function requestPortfolio() {
-      const message = `Halo tim pengembang, saya ingin meminta katalog contoh portofolio pekerjaan dan studi kasus website/aplikasi yang pernah dikerjakan. Terima kasih!`;
+      const message = currentLang === 'en'
+        ? `Hello development team, I would like to request your portfolio catalog and case study examples of websites/apps you have built. Thank you!`
+        : `Halo tim pengembang, saya ingin meminta katalog contoh portofolio pekerjaan dan studi kasus website/aplikasi yang pernah dikerjakan. Terima kasih!`;
       const waUrl = `https://wa.me/6285780137039?text=${encodeURIComponent(message)}`;
       window.open(waUrl, '_blank');
     }
@@ -1636,8 +1942,13 @@
       });
     }
 
-    // Auto-expand the very first card as an onboarding hint for the user
+    // Auto-expand the very first card as an onboarding hint & initialize language
     window.addEventListener('DOMContentLoaded', () => {
+      captureOriginalIndonesian();
+      const savedLang = localStorage.getItem('sagarapro_lang');
+      if (savedLang === 'en') {
+        setLanguage('en');
+      }
       const firstCard = document.querySelector('.service-card');
       if (firstCard) {
         toggleDetails(firstCard);
