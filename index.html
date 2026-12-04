@@ -181,14 +181,22 @@
       id="langToggleBtn"
       onclick="toggleLanguage()"
       aria-label="Switch Language ID / EN"
-      title="Ubah Bahasa (Indonesia / English)"
-      class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-dark-800/90 backdrop-blur-xl border border-brand-500/40 shadow-glow-indigo text-xs hover:border-brand-400 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+      title="Ubah ke Bahasa Inggris (English)"
+      class="w-10 h-10 rounded-full flex items-center justify-center bg-dark-800/90 backdrop-blur-xl border border-brand-500/40 shadow-glow-indigo hover:border-brand-400 hover:scale-105 active:scale-95 transition-all cursor-pointer p-1"
     >
-      <i data-lucide="languages" class="w-3.5 h-3.5 text-brand-400"></i>
-      <span id="langFlag" class="text-sm leading-none">🇮🇩</span>
-      <span id="langLabelId" class="font-bold text-white">ID</span>
-      <span class="text-slate-500">/</span>
-      <span id="langLabelEn" class="font-medium text-slate-400">EN</span>
+      <!-- Indonesia Flag SVG (Default) -->
+      <svg id="flagSvgId" viewBox="0 0 32 32" class="w-7 h-7 rounded-full overflow-hidden shadow-sm">
+        <rect width="32" height="16" y="0" fill="#EF4444"/>
+        <rect width="32" height="16" y="16" fill="#FFFFFF"/>
+      </svg>
+      <!-- UK Flag SVG (Hidden by default) -->
+      <svg id="flagSvgEn" viewBox="0 0 60 60" class="w-7 h-7 rounded-full overflow-hidden shadow-sm hidden">
+        <rect width="60" height="60" fill="#012169"/>
+        <path d="M0,0 L60,60 M60,0 L0,60" stroke="#FFFFFF" stroke-width="10"/>
+        <path d="M0,0 L60,60 M60,0 L0,60" stroke="#C8102E" stroke-width="6"/>
+        <path d="M30,0 V60 M0,30 H60" stroke="#FFFFFF" stroke-width="14"/>
+        <path d="M30,0 V60 M0,30 H60" stroke="#C8102E" stroke-width="8"/>
+      </svg>
     </button>
   </div>
 
@@ -1699,21 +1707,18 @@
         ? 'Sagarapro - Website, Mobile App & Business System Development'
         : 'Sagarapro - Solusi Pengembangan Website, Aplikasi & Sistem Bisnis';
 
-      // Update Floating Toggle UI
-      const langFlag = document.getElementById('langFlag');
-      const langLabelId = document.getElementById('langLabelId');
-      const langLabelEn = document.getElementById('langLabelEn');
+      // Update Floating Toggle UI (Circular Flag)
+      const flagSvgId = document.getElementById('flagSvgId');
+      const flagSvgEn = document.getElementById('flagSvgEn');
       const langBtn = document.getElementById('langToggleBtn');
 
       if (lang === 'en') {
-        langFlag.textContent = '🇬🇧';
-        langLabelEn.className = 'font-bold text-white';
-        langLabelId.className = 'font-medium text-slate-400';
+        flagSvgId.classList.add('hidden');
+        flagSvgEn.classList.remove('hidden');
         langBtn.title = 'Switch to Indonesian (Bahasa Indonesia)';
       } else {
-        langFlag.textContent = '🇮🇩';
-        langLabelId.className = 'font-bold text-white';
-        langLabelEn.className = 'font-medium text-slate-400';
+        flagSvgEn.classList.add('hidden');
+        flagSvgId.classList.remove('hidden');
         langBtn.title = 'Ubah ke Bahasa Inggris (English)';
       }
 
