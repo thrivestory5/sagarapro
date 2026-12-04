@@ -175,19 +175,22 @@
   </div>
 
   <!-- Floating Language Switcher (Top Right) -->
-  <button
-    id="langToggleBtn"
-    onclick="toggleLanguage()"
-    aria-label="Switch Language ID / EN"
-    title="Ubah Bahasa (Indonesia / English)"
-    class="fixed top-[76px] right-4 lg:top-14 lg:right-6 z-50 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-dark-800/90 backdrop-blur-xl border border-brand-500/40 shadow-glow-indigo text-xs hover:border-brand-400 hover:scale-105 active:scale-95 transition-all cursor-pointer"
-  >
-    <i data-lucide="languages" class="w-3.5 h-3.5 text-brand-400"></i>
-    <span id="langFlag" class="text-sm leading-none">🇮🇩</span>
-    <span id="langLabelId" class="font-bold text-white">ID</span>
-    <span class="text-slate-500">/</span>
-    <span id="langLabelEn" class="font-medium text-slate-400">EN</span>
-  </button>
+  <div class="fixed top-[74px] right-4 lg:top-14 lg:right-6 z-50 flex flex-col items-center gap-1">
+    <span class="text-[9px] font-semibold uppercase tracking-wider text-slate-300 bg-dark-900/80 backdrop-blur-md px-2 py-0.5 rounded-full border border-white/10 leading-none">Language</span>
+    <button
+      id="langToggleBtn"
+      onclick="toggleLanguage()"
+      aria-label="Switch Language ID / EN"
+      title="Ubah Bahasa (Indonesia / English)"
+      class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-dark-800/90 backdrop-blur-xl border border-brand-500/40 shadow-glow-indigo text-xs hover:border-brand-400 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+    >
+      <i data-lucide="languages" class="w-3.5 h-3.5 text-brand-400"></i>
+      <span id="langFlag" class="text-sm leading-none">🇮🇩</span>
+      <span id="langLabelId" class="font-bold text-white">ID</span>
+      <span class="text-slate-500">/</span>
+      <span id="langLabelEn" class="font-medium text-slate-400">EN</span>
+    </button>
+  </div>
 
   <!-- Ambient Glow Orbs -->
   <div class="fixed top-[-100px] left-[-80px] w-96 h-96 bg-brand-600 ambient-glow"></div>
